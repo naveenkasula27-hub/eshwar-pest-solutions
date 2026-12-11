@@ -323,7 +323,7 @@ export default function Booking() {
                 onClick={sendWhatsApp}
                 className="inline-flex items-center justify-center gap-2 bg-brand text-paper font-semibold px-7 py-4 rounded-full shadow-lg hover:scale-105 transition-all"
               >
-                <MessageCircle size={18} fill="white" strokeWidth={0} /> Send via WhatsApp
+                <MessageCircle size={18} fill="#F9F7F7" strokeWidth={0} /> Send via WhatsApp
               </button>
               <a
                 href={`tel:${business.phone}`}

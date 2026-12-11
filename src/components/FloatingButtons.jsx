@@ -11,7 +11,7 @@ export default function FloatingButtons() {
         aria-label="Chat on WhatsApp"
         className="w-14 h-14 rounded-full bg-brand text-paper flex items-center justify-center shadow-xl animate-pulse-ring hover:scale-110 transition-transform"
       >
-        <MessageCircle size={26} fill="white" strokeWidth={0} />
+        <MessageCircle size={26} fill="#F9F7F7" strokeWidth={0} />
       </a>
       <a
         href={`tel:${business.phone}`}

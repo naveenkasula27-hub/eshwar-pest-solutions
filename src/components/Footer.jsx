@@ -22,7 +22,7 @@ const XGlyph = (props) => (
 const YoutubeGlyph = (props) => (
   <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
     <path d="M22 12s0-3.2-.4-4.7a2.9 2.9 0 0 0-2-2C17.9 5 12 5 12 5s-5.9 0-7.6.3a2.9 2.9 0 0 0-2 2C2 8.8 2 12 2 12s0 3.2.4 4.7a2.9 2.9 0 0 0 2 2C6.1 19 12 19 12 19s5.9 0 7.6-.3a2.9 2.9 0 0 0 2-2C22 15.2 22 12 22 12Z" stroke="none"/>
-    <path d="M10 15.2V8.8L15.5 12 10 15.2Z" fill="var(--footer-yt-bg,#000000)" stroke="none"/>
+    <path d="M10 15.2V8.8L15.5 12 10 15.2Z" fill="var(--footer-yt-bg,#112d4e)" stroke="none"/>
   </svg>
 );
 

@@ -63,7 +63,7 @@ export default function Home() {
             <motion.div variants={fadeUp} className="flex flex-wrap gap-4">
               <Link
                 to="/booking"
-                className="inline-flex items-center gap-2 bg-accent hover:bg-accent-dark text-paper font-semibold px-7 py-4 rounded-full shadow-xl shadow-black/20 transition-all hover:scale-105"
+                className="inline-flex items-center gap-2 bg-accent hover:bg-accent-dark text-paper font-semibold px-7 py-4 rounded-full shadow-xl shadow-ink/20 transition-all hover:scale-105"
               >
                 Book a Free Inspection <ArrowRight size={18} />
               </Link>
@@ -90,7 +90,7 @@ export default function Home() {
         </div>
 
         <svg className="absolute bottom-0 left-0 w-full" viewBox="0 0 1440 80" fill="none" preserveAspectRatio="none">
-          <path d="M0 80L1440 0V80H0Z" fill="#F7F2EB" />
+          <path d="M0 80L1440 0V80H0Z" fill="#F9F7F7" />
         </svg>
       </section>
 
