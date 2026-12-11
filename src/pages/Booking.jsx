@@ -75,7 +75,7 @@ export default function Booking() {
         </div>
 
         {!submitted ? (
-          <div className="bg-white rounded-3xl border border-ink/5 shadow-xl p-6 md:p-10">
+          <div className="bg-paper rounded-3xl border border-ink/5 shadow-xl p-6 md:p-10">
             {/* Progress */}
             <div className="flex items-center justify-between mb-10">
               {steps.map((s, i) => (
@@ -84,9 +84,9 @@ export default function Booking() {
                     <div
                       className={`w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold transition-colors ${
                         i < step
-                          ? "bg-brand text-white"
+                          ? "bg-brand text-paper"
                           : i === step
-                          ? "bg-accent text-white"
+                          ? "bg-accent text-paper"
                           : "bg-ink/10 text-ink/40"
                       }`}
                     >
@@ -137,7 +137,7 @@ export default function Booking() {
                             onClick={() => update("propertyType", p)}
                             className={`py-3 rounded-xl text-sm font-medium border transition-colors ${
                               form.propertyType === p
-                                ? "bg-brand text-white border-brand"
+                                ? "bg-brand text-paper border-brand"
                                 : "border-ink/15 text-ink/70 hover:border-brand"
                             }`}
                           >
@@ -213,7 +213,7 @@ export default function Booking() {
                             onClick={() => update("timeSlot", t)}
                             className={`py-3 rounded-xl text-sm font-medium border transition-colors ${
                               form.timeSlot === t
-                                ? "bg-brand text-white border-brand"
+                                ? "bg-brand text-paper border-brand"
                                 : "border-ink/15 text-ink/70 hover:border-brand"
                             }`}
                           >
@@ -274,7 +274,7 @@ export default function Booking() {
                     </div>
                     <button
                       type="submit"
-                      className="w-full bg-accent hover:bg-accent-dark text-white font-semibold py-4 rounded-full transition-all"
+                      className="w-full bg-accent hover:bg-accent-dark text-paper font-semibold py-4 rounded-full transition-all"
                     >
                       Confirm Booking Request
                     </button>
@@ -297,7 +297,7 @@ export default function Booking() {
                   type="button"
                   onClick={() => canNext() && setStep((s) => Math.min(3, s + 1))}
                   disabled={!canNext()}
-                  className="inline-flex items-center gap-1 bg-brand text-white font-semibold px-6 py-3 rounded-full disabled:opacity-40 transition-all"
+                  className="inline-flex items-center gap-1 bg-brand text-paper font-semibold px-6 py-3 rounded-full disabled:opacity-40 transition-all"
                 >
                   Next <ChevronRight size={16} />
                 </button>
@@ -308,7 +308,7 @@ export default function Booking() {
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="bg-white rounded-3xl border border-ink/5 shadow-xl p-10 text-center"
+            className="bg-paper rounded-3xl border border-ink/5 shadow-xl p-10 text-center"
           >
             <div className="w-16 h-16 rounded-full bg-brand/10 flex items-center justify-center mx-auto mb-5">
               <CheckCircle2 size={32} className="text-brand" />
@@ -321,13 +321,13 @@ export default function Booking() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <button
                 onClick={sendWhatsApp}
-                className="inline-flex items-center justify-center gap-2 bg-[#25D366] text-white font-semibold px-7 py-4 rounded-full shadow-lg hover:scale-105 transition-all"
+                className="inline-flex items-center justify-center gap-2 bg-brand text-paper font-semibold px-7 py-4 rounded-full shadow-lg hover:scale-105 transition-all"
               >
                 <MessageCircle size={18} fill="white" strokeWidth={0} /> Send via WhatsApp
               </button>
               <a
                 href={`tel:${business.phone}`}
-                className="inline-flex items-center justify-center gap-2 border-2 border-brand text-brand font-semibold px-7 py-4 rounded-full hover:bg-brand hover:text-white transition-all"
+                className="inline-flex items-center justify-center gap-2 border-2 border-brand text-brand font-semibold px-7 py-4 rounded-full hover:bg-brand hover:text-paper transition-all"
               >
                 <Phone size={18} /> Call Instead
               </a>

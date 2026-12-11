@@ -1,13 +1,14 @@
 import { useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 export default function TiltCard({ children, className = "" }) {
+  const reducedMotion = useReducedMotion();
   const ref = useRef(null);
   const [style, setStyle] = useState({});
 
   const handleMove = (e) => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || reducedMotion || e.pointerType === "touch") return;
     const rect = el.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
@@ -23,10 +24,10 @@ export default function TiltCard({ children, className = "" }) {
   return (
     <motion.div
       ref={ref}
-      onMouseMove={handleMove}
+      onPointerMove={handleMove}
       onMouseLeave={reset}
       style={{ ...style, transition: "transform 0.15s ease-out" }}
-      initial={{ opacity: 0, y: 30 }}
+      initial={reducedMotion ? false : { opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.5 }}

@@ -22,7 +22,7 @@ const XGlyph = (props) => (
 const YoutubeGlyph = (props) => (
   <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
     <path d="M22 12s0-3.2-.4-4.7a2.9 2.9 0 0 0-2-2C17.9 5 12 5 12 5s-5.9 0-7.6.3a2.9 2.9 0 0 0-2 2C2 8.8 2 12 2 12s0 3.2.4 4.7a2.9 2.9 0 0 0 2 2C6.1 19 12 19 12 19s5.9 0 7.6-.3a2.9 2.9 0 0 0 2-2C22 15.2 22 12 22 12Z" stroke="none"/>
-    <path d="M10 15.2V8.8L15.5 12 10 15.2Z" fill="var(--footer-yt-bg,#10231c)" stroke="none"/>
+    <path d="M10 15.2V8.8L15.5 12 10 15.2Z" fill="var(--footer-yt-bg,#000000)" stroke="none"/>
   </svg>
 );
 
@@ -30,15 +30,15 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-ink text-white/80 pt-16 pb-8">
+    <footer className="bg-ink text-paper/80 pt-16 pb-8">
       <div className="max-w-7xl mx-auto px-5 md:px-8">
-        <div className="grid md:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+        <div className="grid md:grid-cols-4 gap-10 pb-12 border-b border-brand-light/10">
           <div>
             <div className="flex items-center gap-2 mb-4">
               <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-brand to-brand-light flex items-center justify-center">
-                <span className="text-white font-display font-bold">E</span>
+                <span className="text-paper font-display font-bold">E</span>
               </div>
-              <span className="font-display font-bold text-white">Eshwar Pest Solutions</span>
+              <span className="font-display font-bold text-paper">Eshwar Pest Solutions</span>
             </div>
             <p className="text-sm leading-relaxed mb-5">
               Pest control for homes and businesses across Hyderabad and all of Telangana, led by{" "}
@@ -57,7 +57,7 @@ export default function Footer() {
                   href={href}
                   target="_blank"
                   rel="noreferrer"
-                  className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand transition-colors"
+                  className="w-9 h-9 rounded-full bg-paper/10 flex items-center justify-center hover:bg-brand transition-colors"
                 >
                   <Glyph width={16} height={16} />
                 </a>
@@ -66,7 +66,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="text-white font-semibold mb-4">Services</h4>
+            <h4 className="text-paper font-semibold mb-4">Services</h4>
             <ul className="space-y-2 text-sm">
               {services.slice(0, 7).map((s) => (
                 <li key={s.slug}>
@@ -84,7 +84,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="text-white font-semibold mb-4">Quick Links</h4>
+            <h4 className="text-paper font-semibold mb-4">Quick Links</h4>
             <ul className="space-y-2 text-sm">
               <li><Link to="/about" className="hover:text-brand-light transition-colors">About Us</Link></li>
               <li><Link to="/pricing" className="hover:text-brand-light transition-colors">Pricing</Link></li>
@@ -96,7 +96,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="text-white font-semibold mb-4">Get In Touch</h4>
+            <h4 className="text-paper font-semibold mb-4">Get In Touch</h4>
             <ul className="space-y-3 text-sm">
               <li className="flex items-start gap-2">
                 <Phone size={16} className="mt-0.5 shrink-0" />
@@ -114,29 +114,29 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="py-8 border-b border-white/10">
-          <p className="text-xs uppercase tracking-wider text-white/40 mb-3">
+        <div className="py-8 border-b border-brand-light/10">
+          <p className="text-xs uppercase tracking-wider text-paper/40 mb-3">
             Pest control across Hyderabad
           </p>
-          <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-white/50">
+          <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-paper/50">
             {hyderabadAreas.map((a) => (
               <span key={a}>{a}</span>
             ))}
           </div>
         </div>
 
-        <div className="py-8 border-b border-white/10">
-          <p className="text-xs uppercase tracking-wider text-white/40 mb-3">
+        <div className="py-8 border-b border-brand-light/10">
+          <p className="text-xs uppercase tracking-wider text-paper/40 mb-3">
             Serving every district in Telangana
           </p>
-          <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-white/50">
+          <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-paper/50">
             {telanganaDistricts.map((d) => (
               <span key={d}>{d}</span>
             ))}
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-white/40">
+        <div className="pt-6 flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-paper/40">
           <p>© {year} {business.name}. All rights reserved.</p>
           <p>Founded &amp; led by {business.owner}, {business.ownerTitle}</p>
         </div>

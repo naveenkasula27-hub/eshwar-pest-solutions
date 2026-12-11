@@ -11,13 +11,13 @@ export default function Sectors() {
     <div>
       <section className="bg-gradient-to-br from-brand-dark via-brand to-brand-light py-16 md:py-24">
         <div className="max-w-4xl mx-auto px-5 md:px-8 text-center">
-          <span className="inline-block text-xs font-bold tracking-widest uppercase text-white bg-white/15 px-3 py-1 rounded-full mb-5">
+          <span className="inline-block text-xs font-bold tracking-widest uppercase text-paper bg-paper/15 px-3 py-1 rounded-full mb-5">
             Sectors We Serve
           </span>
-          <h1 className="text-4xl md:text-5xl font-display font-bold text-white mb-4">
+          <h1 className="text-4xl md:text-5xl font-display font-bold text-paper mb-4">
             Residential &amp; Commercial Pest Control
           </h1>
-          <p className="text-white/85 text-lg leading-relaxed">
+          <p className="text-paper/85 text-lg leading-relaxed">
             Every property type has its own pest risks. We tailor the treatment plan to the
             sector, not the other way around.
           </p>
@@ -29,7 +29,7 @@ export default function Sectors() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {sectors.map((sec, i) => (
               <TiltCard key={sec.name}>
-                <div className="h-full bg-white rounded-2xl p-7 border border-ink/5 shadow-sm hover:shadow-2xl transition-shadow">
+                <div className="h-full bg-paper rounded-2xl p-7 border border-ink/5 shadow-sm hover:shadow-2xl transition-shadow">
                   <div className="w-14 h-14 rounded-2xl bg-brand/10 flex items-center justify-center mb-5">
                     <Icon name={sec.icon} size={26} className="text-brand" />
                   </div>
@@ -48,7 +48,7 @@ export default function Sectors() {
             </p>
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 bg-brand text-white font-semibold px-7 py-4 rounded-full shadow-lg hover:scale-105 transition-all"
+              className="inline-flex items-center gap-2 bg-brand text-paper font-semibold px-7 py-4 rounded-full shadow-lg hover:scale-105 transition-all"
             >
               Get a Custom Quote <ArrowRight size={18} />
             </Link>

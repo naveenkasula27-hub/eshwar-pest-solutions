@@ -1,5 +1,6 @@
 import { Routes, Route, useLocation } from "react-router-dom";
 import { useEffect } from "react";
+import { MotionConfig } from "framer-motion";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import FloatingButtons from "./components/FloatingButtons";
@@ -27,7 +28,7 @@ function ScrollToTop() {
 // when opened via file:// (no proper origin for the History API to use).
 export default function App() {
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <ScrollToTop />
       <div className="flex flex-col min-h-screen">
         <Navbar />
@@ -47,6 +48,6 @@ export default function App() {
         <Footer />
         <FloatingButtons />
       </div>
-    </>
+    </MotionConfig>
   );
 }

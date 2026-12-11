@@ -1,3 +1,4 @@
+import { serviceImage } from "../data/serviceImages";
 import { useParams, Link, Navigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { CheckCircle2, Phone, ArrowRight } from "lucide-react";
@@ -10,6 +11,7 @@ export default function ServiceDetail() {
 
   if (!service) return <Navigate to="/services" replace />;
 
+  const image = serviceImage(service);
   const others = services.filter((s) => s.slug !== slug).slice(0, 3);
 
   return (
@@ -21,12 +23,12 @@ export default function ServiceDetail() {
             animate={{ opacity: 1, y: 0 }}
             className="flex items-center gap-4"
           >
-            <div className="w-16 h-16 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center shrink-0">
-              <Icon name={service.icon} size={30} className="text-white" />
+            <div className="w-16 h-16 rounded-2xl bg-paper/15 backdrop-blur-md border border-brand-light/25 flex items-center justify-center shrink-0">
+              <Icon name={service.icon} size={30} className="text-paper" />
             </div>
             <div>
-              <span className="text-white/70 text-sm">Services / {service.name}</span>
-              <h1 className="text-3xl md:text-5xl font-display font-bold text-white">{service.name}</h1>
+              <span className="text-paper/70 text-sm">Services / {service.name}</span>
+              <h1 className="text-3xl md:text-5xl font-display font-bold text-paper">{service.name}</h1>
             </div>
           </motion.div>
         </div>
@@ -35,6 +37,9 @@ export default function ServiceDetail() {
       <section className="py-16 md:py-24">
         <div className="max-w-5xl mx-auto px-5 md:px-8 grid md:grid-cols-3 gap-12">
           <div className="md:col-span-2">
+            <figure className="mb-8"><img className="detail-photo" src={image.src} alt={image.alt} width="1100" height="700"/>
+              {image.credit && <figcaption className="photo-credit">Photo (resized; displayed crop): {image.credit.author} · <a href={image.credit.url} target="_blank" rel="noreferrer">Wikimedia Commons</a> · <a href={image.credit.licenseUrl || image.credit.url} target="_blank" rel="noreferrer">{image.credit.license}</a></figcaption>}
+            </figure>
             <p className="text-lg text-ink/70 leading-relaxed mb-8">{service.description}</p>
 
             <h2 className="font-display font-bold text-xl text-ink mb-4">What's Included</h2>
@@ -50,7 +55,7 @@ export default function ServiceDetail() {
               <Link
                 to="/booking"
                 state={{ service: service.name }}
-                className="inline-flex items-center gap-2 bg-accent hover:bg-accent-dark text-white font-semibold px-7 py-4 rounded-full shadow-lg transition-all hover:scale-105"
+                className="inline-flex items-center gap-2 bg-accent hover:bg-accent-dark text-paper font-semibold px-7 py-4 rounded-full shadow-lg transition-all hover:scale-105"
               >
                 Book This Service <ArrowRight size={18} />
               </Link>
@@ -58,22 +63,22 @@ export default function ServiceDetail() {
                 href={waLink(`Hi, I'd like to know more about ${service.name}.`)}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 border-2 border-brand text-brand font-semibold px-7 py-4 rounded-full transition-all hover:bg-brand hover:text-white"
+                className="inline-flex items-center gap-2 border-2 border-brand text-brand font-semibold px-7 py-4 rounded-full transition-all hover:bg-brand hover:text-paper"
               >
                 Ask on WhatsApp
               </a>
             </div>
           </div>
 
-          <aside className="bg-white rounded-2xl border border-ink/5 shadow-sm p-6 h-fit sticky top-24">
-            <p className="text-xs uppercase tracking-wider text-ink/40 mb-1">Starting at</p>
+          <aside className="bg-paper rounded-2xl border border-ink/5 shadow-sm p-6 h-fit sticky top-24">
+            <p className="text-xs uppercase tracking-wider text-ink/40 mb-1">{service.priceFrom == null ? "Site-specific pricing" : "Starting at"}</p>
             <p className="text-3xl font-display font-bold text-brand mb-1">
-              ₹{service.priceFrom.toLocaleString("en-IN")}
+              {service.priceFrom == null ? "Request a quote" : `₹${service.priceFrom.toLocaleString("en-IN")}`}
             </p>
             <p className="text-sm text-ink/50 mb-6">{service.priceUnit}</p>
             <a
               href={`tel:${business.phone}`}
-              className="flex items-center justify-center gap-2 w-full bg-brand text-white font-semibold py-3 rounded-full mb-3"
+              className="flex items-center justify-center gap-2 w-full bg-brand text-paper font-semibold py-3 rounded-full mb-3"
             >
               <Phone size={16} /> {business.phoneDisplay}
             </a>
@@ -84,7 +89,7 @@ export default function ServiceDetail() {
         </div>
       </section>
 
-      <section className="py-16 bg-white">
+      <section className="py-16 bg-paper">
         <div className="max-w-5xl mx-auto px-5 md:px-8">
           <h2 className="font-display font-bold text-xl text-ink mb-6">Other Services</h2>
           <div className="grid sm:grid-cols-3 gap-5">

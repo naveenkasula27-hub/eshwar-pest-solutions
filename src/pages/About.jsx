@@ -16,7 +16,7 @@ export default function About() {
           <motion.span
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            className="inline-block text-xs font-bold tracking-widest uppercase text-white bg-white/15 px-3 py-1 rounded-full mb-5"
+            className="inline-block text-xs font-bold tracking-widest uppercase text-paper bg-paper/15 px-3 py-1 rounded-full mb-5"
           >
             About Us
           </motion.span>
@@ -24,7 +24,7 @@ export default function About() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-4xl md:text-5xl font-display font-bold text-white mb-5"
+            className="text-4xl md:text-5xl font-display font-bold text-paper mb-5"
           >
             Pest Management, Built Around Trust
           </motion.h1>
@@ -32,7 +32,7 @@ export default function About() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="text-white/85 text-lg leading-relaxed"
+            className="text-paper/85 text-lg leading-relaxed"
           >
             {business.name} started as one technician with a scooter and a promise to do the job
             right. {business.experienceYears} years later, it's a {business.teamSize} person team
@@ -79,7 +79,7 @@ export default function About() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.6 }}
-            className="bg-white rounded-3xl border border-ink/5 shadow-sm p-8"
+            className="bg-paper rounded-3xl border border-ink/5 shadow-sm p-8"
           >
             <h3 className="font-display font-bold text-ink mb-5">Our Mission</h3>
             <ul className="space-y-4">
@@ -98,7 +98,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="py-16 bg-white">
+      <section className="py-16 bg-paper">
         <div className="max-w-7xl mx-auto px-5 md:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             {[
@@ -169,7 +169,7 @@ export default function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.5, delay: i * 0.05 }}
-                className="flex gap-4 p-6 rounded-2xl bg-white border border-ink/5 shadow-sm"
+                className="flex gap-4 p-6 rounded-2xl bg-paper border border-ink/5 shadow-sm"
               >
                 <div className="w-12 h-12 rounded-xl bg-brand/10 flex items-center justify-center shrink-0">
                   <Icon name={item.icon} size={22} className="text-brand" />

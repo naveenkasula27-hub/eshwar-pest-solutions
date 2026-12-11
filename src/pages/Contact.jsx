@@ -20,13 +20,13 @@ export default function Contact() {
     <div>
       <section className="bg-gradient-to-br from-brand-dark via-brand to-brand-light py-16 md:py-24">
         <div className="max-w-4xl mx-auto px-5 md:px-8 text-center">
-          <span className="inline-block text-xs font-bold tracking-widest uppercase text-white bg-white/15 px-3 py-1 rounded-full mb-5">
+          <span className="inline-block text-xs font-bold tracking-widest uppercase text-paper bg-paper/15 px-3 py-1 rounded-full mb-5">
             Contact Us
           </span>
-          <h1 className="text-4xl md:text-5xl font-display font-bold text-white mb-4">
+          <h1 className="text-4xl md:text-5xl font-display font-bold text-paper mb-4">
             Let's Talk About Your Pest Problem
           </h1>
-          <p className="text-white/85 text-lg leading-relaxed">
+          <p className="text-paper/85 text-lg leading-relaxed">
             Call, WhatsApp, or send a message — our team replies within the hour during
             business hours.
           </p>
@@ -50,7 +50,7 @@ export default function Contact() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08 }}
-                className="flex items-center gap-4 bg-white rounded-2xl border border-ink/5 shadow-sm p-5 hover:shadow-md transition-shadow"
+                className="flex items-center gap-4 bg-paper rounded-2xl border border-ink/5 shadow-sm p-5 hover:shadow-md transition-shadow"
               >
                 <div className="w-12 h-12 rounded-xl bg-brand/10 flex items-center justify-center shrink-0">
                   <Icon size={20} className="text-brand" />
@@ -62,7 +62,7 @@ export default function Contact() {
               </motion.a>
             ))}
 
-            <div className="bg-white rounded-2xl border border-ink/5 shadow-sm p-5 flex items-center gap-4">
+            <div className="bg-paper rounded-2xl border border-ink/5 shadow-sm p-5 flex items-center gap-4">
               <div className="w-12 h-12 rounded-xl bg-brand/10 flex items-center justify-center shrink-0">
                 <Clock size={20} className="text-brand" />
               </div>
@@ -89,7 +89,7 @@ export default function Contact() {
           </div>
 
           <div className="lg:col-span-3">
-            <div className="bg-white rounded-2xl border border-ink/5 shadow-sm p-7 md:p-9">
+            <div className="bg-paper rounded-2xl border border-ink/5 shadow-sm p-7 md:p-9">
               {!sent ? (
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div className="grid sm:grid-cols-2 gap-5">
@@ -136,7 +136,7 @@ export default function Contact() {
                   </div>
                   <button
                     type="submit"
-                    className="w-full bg-accent hover:bg-accent-dark text-white font-semibold py-4 rounded-full transition-all"
+                    className="w-full bg-accent hover:bg-accent-dark text-paper font-semibold py-4 rounded-full transition-all"
                   >
                     Send Message
                   </button>

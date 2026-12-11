@@ -26,14 +26,14 @@ export default function Navbar() {
   return (
     <header
       className={`sticky top-0 z-50 transition-all duration-300 ${
-        scrolled ? "bg-white/95 backdrop-blur shadow-md" : "bg-white/70 backdrop-blur-sm"
+        scrolled ? "bg-paper/95 backdrop-blur shadow-md" : "bg-paper/70 backdrop-blur-sm"
       }`}
     >
       <div className="max-w-7xl mx-auto px-5 md:px-8">
         <div className="flex items-center justify-between h-16 md:h-20">
           <Link to="/" className="flex items-center gap-2 shrink-0">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-brand to-brand-light flex items-center justify-center shadow-lg shadow-brand/30">
-              <span className="text-white font-display font-bold text-lg">E</span>
+              <span className="text-paper font-display font-bold text-lg">E</span>
             </div>
             <div className="leading-tight text-left">
               <p className="font-display font-bold text-ink text-base md:text-lg">
@@ -71,7 +71,7 @@ export default function Navbar() {
             </a>
             <Link
               to="/booking"
-              className="inline-flex items-center gap-1.5 bg-accent hover:bg-accent-dark text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-all shadow-lg shadow-accent/30 hover:scale-105"
+              className="inline-flex items-center gap-1.5 bg-accent hover:bg-accent-dark text-paper text-sm font-semibold px-5 py-2.5 rounded-full transition-all shadow-lg shadow-accent/30 hover:scale-105"
             >
               Book Now
             </Link>
@@ -88,7 +88,7 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <div className="lg:hidden bg-white border-t border-ink/10 px-5 pb-6 pt-2">
+        <div className="lg:hidden bg-paper border-t border-ink/10 px-5 pb-6 pt-2">
           <nav className="flex flex-col gap-1">
             {navLinks.map((l) => (
               <NavLink
@@ -115,7 +115,7 @@ export default function Navbar() {
             <Link
               to="/booking"
               onClick={() => setOpen(false)}
-              className="flex-1 text-center bg-accent text-white font-semibold py-3 rounded-full"
+              className="flex-1 text-center bg-accent text-paper font-semibold py-3 rounded-full"
             >
               Book Now
             </Link>

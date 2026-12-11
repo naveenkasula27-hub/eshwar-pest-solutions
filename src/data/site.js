@@ -34,7 +34,7 @@ export const defaultWaMessage =
   "Hello! I'm interested in pest control services from Eshwar Pest Solutions. Please share details.";
 
 // ---------------- Services ----------------
-export const services = [
+const existingServices = [
   {
     slug: "termite-control",
     name: "Termite Control",
@@ -196,6 +196,162 @@ export const services = [
     priceUnit: "per year (1-2 BHK)",
   },
 ];
+
+// Services can belong to both property categories; corporate and industrial sit under Commercial.
+export const serviceCategories = [
+  { id: "residential", label: "Residential", description: "Services for apartments, villas and independent homes." },
+  { id: "commercial", label: "Commercial", description: "Services for corporate offices, businesses, hospitality, warehouses and industrial sites." },
+];
+export const services = [
+  ...existingServices.map((service) => ({ ...service, categories: service.slug === "fly-control" ? ["commercial"] : ["residential", "commercial"] })),
+  ...[
+  {
+    "slug": "integrated-pest-management",
+    "name": "Integrated Pest Management (IPM)",
+    "icon": "ShieldCheck",
+    "short": "Long-term prevention for commercial and industrial properties.",
+    "description": "A site-specific programme combining monitoring, physical exclusion, sanitation consulting and controlled chemical application.",
+    "points": [
+      "Site inspection and pest monitoring",
+      "Entry-point exclusion and sanitation advice",
+      "Targeted treatment planning",
+      "Scheduled reviews and trend reporting"
+    ],
+    "priceFrom": null,
+    "priceUnit": "Quote after site inspection",
+    "categories": [
+      "commercial"
+    ]
+  },
+  {
+    "slug": "warehouse-rodent-exclusion",
+    "name": "Warehouse Rodent Exclusion",
+    "icon": "Warehouse",
+    "short": "Perimeter defence and structural proofing for warehouses and stored goods.",
+    "description": "Perimeter monitoring, industrial bait stations and structural proofing help protect stock, packaging and operational areas.",
+    "points": [
+      "Perimeter defence assessment",
+      "Industrial bait station placement",
+      "Entry-point sealing recommendations",
+      "Monitoring of rodent activity"
+    ],
+    "priceFrom": null,
+    "priceUnit": "Quote after site inspection",
+    "categories": [
+      "commercial"
+    ]
+  },
+  {
+    "slug": "food-premises-pest-management",
+    "name": "Food Premises Pest Management",
+    "icon": "UtensilsCrossed",
+    "short": "Pest management for restaurants, commercial kitchens and food processing.",
+    "description": "Treatment planning around food handling, sanitation and applicable FSSAI and HACCP requirements. Product selection and documentation are agreed after site assessment.",
+    "points": [
+      "Food-preparation and storage inspection",
+      "Targeted treatment and exclusion",
+      "Sanitation recommendations",
+      "Service records for audit preparation"
+    ],
+    "priceFrom": null,
+    "priceUnit": "Quote after site inspection",
+    "categories": [
+      "commercial"
+    ]
+  },
+  {
+    "slug": "industrial-bird-control",
+    "name": "Industrial Bird Control",
+    "icon": "Factory",
+    "short": "Bird netting and anti-roosting systems for commercial structures.",
+    "description": "Site-specific bird netting and anti-roosting spikes help protect machinery and reduce contamination in operational areas.",
+    "points": [
+      "Roosting and access-point survey",
+      "Netting installation planning",
+      "Anti-roosting spike options",
+      "Maintenance recommendations"
+    ],
+    "priceFrom": null,
+    "priceUnit": "Quote after site inspection",
+    "categories": [
+      "commercial"
+    ]
+  },
+  {
+    "slug": "server-room-rodent-management",
+    "name": "Server Room Rodent Management",
+    "icon": "Workflow",
+    "short": "Targeted rodent management around sensitive IT and electrical equipment.",
+    "description": "Trapping, controlled baiting and entry-point sealing help reduce rodent damage to IT cables and electrical wiring.",
+    "points": [
+      "Sensitive equipment area inspection",
+      "Appropriate trap placement",
+      "Entry-point sealing",
+      "Activity monitoring"
+    ],
+    "priceFrom": null,
+    "priceUnit": "Quote after site inspection",
+    "categories": [
+      "commercial"
+    ]
+  },
+  {
+    "slug": "washroom-hygiene-drain-flies",
+    "name": "Washroom Hygiene & Drain Fly Treatment",
+    "icon": "Wind",
+    "short": "Drain fly treatment and hygiene support for busy corporate washrooms.",
+    "description": "Inspection and targeted treatment of drain fly activity, paired with practical drain maintenance and hygiene advice.",
+    "points": [
+      "Drain and breeding-source inspection",
+      "Targeted drain fly treatment",
+      "Hygiene and maintenance advice",
+      "Follow-up recommendations"
+    ],
+    "priceFrom": null,
+    "priceUnit": "Quote after site inspection",
+    "categories": [
+      "commercial"
+    ]
+  },
+  {
+    "slug": "after-hours-servicing",
+    "name": "After-Hours & Weekend Servicing",
+    "icon": "Clock",
+    "short": "Pest treatment scheduling around office and business operations.",
+    "description": "Plan relevant pest treatments outside regular working hours to minimise disruption to employees and day-to-day operations.",
+    "points": [
+      "Site-specific scheduling",
+      "Preparation guidance",
+      "Treatment access planning",
+      "Aftercare and re-entry guidance"
+    ],
+    "priceFrom": null,
+    "priceUnit": "Quote after site inspection",
+    "categories": [
+      "commercial"
+    ]
+  },
+  {
+    "slug": "audit-compliance-reporting",
+    "name": "Audit & Compliance Reporting",
+    "icon": "FileCheck",
+    "short": "Service logs and pest trend reporting for business audits.",
+    "description": "Documentation support for businesses, including treatment records, service logs and pest trend analysis for health and safety audits.",
+    "points": [
+      "Service and treatment records",
+      "Pest activity trend analysis",
+      "Monitoring documentation",
+      "Site-specific reporting requirements"
+    ],
+    "priceFrom": null,
+    "priceUnit": "Quote after site inspection",
+    "categories": [
+      "commercial"
+    ]
+  }
+],
+];
+export const servicesForCategory = (category) => services.filter((service) => service.categories.includes(category));
 
 // ---------------- Sectors served ----------------
 export const sectors = [

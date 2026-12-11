@@ -8,13 +8,13 @@ export default function Branches() {
     <div>
       <section className="bg-gradient-to-br from-brand-dark via-brand to-brand-light py-16 md:py-24">
         <div className="max-w-4xl mx-auto px-5 md:px-8 text-center">
-          <span className="inline-block text-xs font-bold tracking-widest uppercase text-white bg-white/15 px-3 py-1 rounded-full mb-5">
+          <span className="inline-block text-xs font-bold tracking-widest uppercase text-paper bg-paper/15 px-3 py-1 rounded-full mb-5">
             Branches &amp; Coverage
           </span>
-          <h1 className="text-4xl md:text-5xl font-display font-bold text-white mb-4">
+          <h1 className="text-4xl md:text-5xl font-display font-bold text-paper mb-4">
             We Cover All of Hyderabad — and All of Telangana
           </h1>
-          <p className="text-white/85 text-lg leading-relaxed">
+          <p className="text-paper/85 text-lg leading-relaxed">
             Three branch offices in Hyderabad, technicians dispatched to every locality in the
             city, and service available across all 33 districts of Telangana on request.
           </p>
@@ -32,7 +32,7 @@ export default function Branches() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.5, delay: i * 0.08 }}
-                className="bg-white rounded-2xl border border-ink/5 shadow-sm p-7"
+                className="bg-paper rounded-2xl border border-ink/5 shadow-sm p-7"
               >
                 <div className="w-12 h-12 rounded-xl bg-brand/10 flex items-center justify-center mb-4">
                   <MapPin size={22} className="text-brand" />
@@ -53,7 +53,7 @@ export default function Branches() {
         </div>
       </section>
 
-      <section className="py-16 bg-white">
+      <section className="py-16 bg-paper">
         <div className="max-w-7xl mx-auto px-5 md:px-8">
           <SectionHeading eyebrow="Hyderabad Coverage" title="Localities We Service" />
           <div className="flex flex-wrap gap-2.5 mt-10 justify-center">
@@ -80,7 +80,7 @@ export default function Branches() {
             {telanganaDistricts.map((d) => (
               <span
                 key={d}
-                className="text-sm text-white bg-brand px-4 py-2 rounded-full"
+                className="text-sm text-paper bg-brand px-4 py-2 rounded-full"
               >
                 {d}
               </span>
@@ -89,7 +89,7 @@ export default function Branches() {
           <div className="text-center mt-12">
             <a
               href={`tel:${business.phone}`}
-              className="inline-flex items-center gap-2 bg-accent text-white font-semibold px-7 py-4 rounded-full shadow-lg hover:scale-105 transition-all"
+              className="inline-flex items-center gap-2 bg-accent text-paper font-semibold px-7 py-4 rounded-full shadow-lg hover:scale-105 transition-all"
             >
               <Phone size={18} /> Call to Confirm Service in Your District
             </a>
