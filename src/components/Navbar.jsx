@@ -33,11 +33,11 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-16 md:h-20">
           <Link to="/" className="flex items-center gap-2 shrink-0">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-brand to-brand-light flex items-center justify-center shadow-lg shadow-brand/30">
-              <span className="text-paper font-display font-bold text-lg">E</span>
+              <span className="text-paper font-display font-bold text-lg">P</span>
             </div>
             <div className="leading-tight text-left">
               <p className="font-display font-bold text-ink text-base md:text-lg">
-                Eshwar Pest Solutions
+                {business.name}
               </p>
               <p className="text-[11px] text-ink/50 -mt-0.5 hidden sm:block">
                 Hyderabad &amp; Telangana

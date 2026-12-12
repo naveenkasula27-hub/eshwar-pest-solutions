@@ -12,6 +12,7 @@ import SectionHeading from "../components/SectionHeading";
 import TiltCard from "../components/TiltCard";
 import AnimatedCounter from "../components/AnimatedCounter";
 import Faq from "../components/Faq";
+import PestPlanExplorer from "../components/PestPlanExplorer";
 import Icon from "../components/IconMap";
 import {
   business, services, sectors, whyChooseUs, process, faqs, testimonials,
@@ -56,7 +57,7 @@ export default function Home() {
 
             <motion.p variants={fadeUp} className="text-lg text-paper/85 leading-relaxed mb-8 max-w-xl">
               Termites, cockroaches, rodents, bed bugs and more — eliminated safely by{" "}
-              {business.owner}'s trained team. Serving every corner of Hyderabad and all of
+              Pesticore's trained team. Serving every corner of Hyderabad and all of
               Telangana, with warranty-backed treatments.
             </motion.p>
 
@@ -131,7 +132,7 @@ export default function Home() {
               Hyderabad's Trusted Name in Pest Management
             </h2>
             <p className="text-ink/60 leading-relaxed mb-4">
-              {business.name} was founded by {business.owner} with one goal — deliver pest
+              {business.name} is built around one goal — deliver pest
               control that actually works, using products that are safe for families, pets and
               employees. Over {business.experienceYears} years, that focus has grown the team
               into a {business.teamSize} technician operation serving homes, offices, factories
@@ -165,7 +166,7 @@ export default function Home() {
             <div className="aspect-square rounded-[2.5rem] relative overflow-hidden shadow-2xl">
               <img
                 src={inspectionKitchen}
-                alt="Eshwar Pest Solutions technician inspecting kitchen cabinets for pest activity"
+                alt="Pesticore technician inspecting kitchen cabinets for pest activity"
                 loading="lazy"
                 className="absolute inset-0 w-full h-full object-cover"
               />
@@ -193,6 +194,8 @@ export default function Home() {
           <ServiceCarousel key={category} services={visibleServices} />
         </div>
       </section>
+
+      <PestPlanExplorer compact />
 
       {/* ---------------- SECTORS MARQUEE ---------------- */}
       <section className="py-16 bg-ink overflow-hidden">

@@ -36,14 +36,13 @@ export default function Footer() {
           <div>
             <div className="flex items-center gap-2 mb-4">
               <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-brand to-brand-light flex items-center justify-center">
-                <span className="text-paper font-display font-bold">E</span>
+                <span className="text-paper font-display font-bold">P</span>
               </div>
-              <span className="font-display font-bold text-paper">Eshwar Pest Solutions</span>
+              <span className="font-display font-bold text-paper">{business.name}</span>
             </div>
             <p className="text-sm leading-relaxed mb-5">
-              Pest control for homes and businesses across Hyderabad and all of Telangana, led by{" "}
-              {business.owner}. Eco-friendly treatments, warranty-backed, {business.experienceYears}+
-              years in the field.
+              Pest control for homes and businesses across Hyderabad and Telangana. Clear scope,
+              eco-conscious treatments and warranty-backed protection.
             </p>
             <div className="flex gap-3">
               {[
@@ -51,7 +50,7 @@ export default function Footer() {
                 [InstagramGlyph, business.social.instagram],
                 [XGlyph, business.social.twitter],
                 [YoutubeGlyph, business.social.youtube],
-              ].map(([Glyph, href], i) => (
+              ].filter(([, href]) => href).map(([Glyph, href], i) => (
                 <a
                   key={i}
                   href={href}
@@ -102,10 +101,10 @@ export default function Footer() {
                 <Phone size={16} className="mt-0.5 shrink-0" />
                 <a href={`tel:${business.phone}`}>{business.phoneDisplay}</a>
               </li>
-              <li className="flex items-start gap-2">
+              {business.email && <li className="flex items-start gap-2">
                 <Mail size={16} className="mt-0.5 shrink-0" />
                 <a href={`mailto:${business.email}`}>{business.email}</a>
-              </li>
+              </li>}
               <li className="flex items-start gap-2">
                 <MapPin size={16} className="mt-0.5 shrink-0" />
                 <span>Kukatpally, Hyderabad, Telangana</span>
@@ -138,7 +137,7 @@ export default function Footer() {
 
         <div className="pt-6 flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-paper/40">
           <p>© {year} {business.name}. All rights reserved.</p>
-          <p>Founded &amp; led by {business.owner}, {business.ownerTitle}</p>
+          <p>Residential and commercial pest management</p>
         </div>
       </div>
     </footer>

@@ -4,7 +4,6 @@ import SectionHeading from "../components/SectionHeading";
 import AnimatedCounter from "../components/AnimatedCounter";
 import { business, whyChooseUs } from "../data/site";
 import Icon from "../components/IconMap";
-import ownerPhoto from "../assets/photos/owner-eshwar.jpg";
 import inspectionKitchen from "../assets/photos/inspection-kitchen.jpg";
 import inspectionExterior from "../assets/photos/inspection-exterior.jpg";
 
@@ -34,9 +33,9 @@ export default function About() {
             transition={{ delay: 0.2 }}
             className="text-paper/85 text-lg leading-relaxed"
           >
-            {business.name} started as one technician with a scooter and a promise to do the job
-            right. {business.experienceYears} years later, it's a {business.teamSize} person team
-            serving {business.customersServed} customers across Hyderabad and Telangana.
+            {business.name} provides thoughtful, documented pest management for homes and
+            workplaces across Hyderabad and Telangana. Every visit starts with a clear assessment,
+            a practical recommendation and a plan you can understand.
           </motion.p>
         </div>
       </section>
@@ -50,28 +49,14 @@ export default function About() {
             transition={{ duration: 0.6 }}
           >
             <h2 className="text-2xl md:text-3xl font-display font-bold text-ink mb-5">
-              Founder's Note
+              The Pesticore Standard
             </h2>
-            <div className="flex gap-5 items-start mb-5">
-              <img
-                src={ownerPhoto}
-                alt={`${business.owner}, Founder of ${business.name}`}
-                loading="lazy"
-                className="w-24 h-24 rounded-2xl object-cover shadow-md shrink-0"
-              />
-              <div>
-                <p className="font-display font-bold text-ink text-lg">{business.owner}</p>
-                <p className="text-sm text-ink/50">{business.ownerTitle}, {business.name}</p>
-              </div>
-            </div>
             <p className="text-ink/60 leading-relaxed mb-4">
-              "I started this company because I kept seeing the same thing — pest control done
-              fast and cheap, with chemicals that smelled awful and problems that came right back
-              in a month. I wanted to build something different: a team that actually explains
-              what they're doing, uses products safe enough for a baby's room, and stands behind
-              the work with a real warranty."
+              A good treatment is more than a quick visit. We assess the pest pressure, explain
+              the options in plain language, protect the spaces that matter and document the
+              service so you know what happens next.
             </p>
-            <p className="font-display font-bold text-ink">— {business.owner}, {business.ownerTitle}</p>
+            <p className="font-display font-bold text-ink">Clear treatment. Considered protection.</p>
           </motion.div>
 
           <motion.div

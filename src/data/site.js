@@ -2,16 +2,16 @@
 // Replace placeholder figures (experience years, customer counts, reviews) with real numbers before go-live.
 
 export const business = {
-  name: "Eshwar Pest Solutions",
-  shortName: "Eshwar Pest",
+  name: "Pesticore",
+  shortName: "Pesticore",
   tagline: "Pest-Free Homes & Businesses, Guaranteed",
-  owner: "Eshwar",
-  ownerTitle: "Founder",
+  owner: "Pesticore Service Team",
+  ownerTitle: "Service Team",
   phoneDisplay: "+91 87906 67642",
   phone: "+918790667642",
   phoneRaw: "918790667642",
   whatsapp: "918790667642",
-  email: "contact@eshwarpestsolutions.in",
+  email: null,
   established: 2024,
   experienceYears: 2,
   customersServed: "100+",
@@ -20,10 +20,10 @@ export const business = {
   rating: "4.8",
   reviewCount: "60+",
   social: {
-    facebook: "https://facebook.com/eshwarpestsolutions",
-    instagram: "https://instagram.com/eshwarpestsolutions",
-    twitter: "https://x.com/eshwarpest",
-    youtube: "https://youtube.com/@eshwarpestsolutions",
+    facebook: null,
+    instagram: null,
+    twitter: null,
+    youtube: null,
   },
 };
 
@@ -31,7 +31,7 @@ export const waLink = (message) =>
   `https://wa.me/${business.whatsapp}?text=${encodeURIComponent(message)}`;
 
 export const defaultWaMessage =
-  "Hello! I'm interested in pest control services from Eshwar Pest Solutions. Please share details.";
+  "Hello! I'm interested in pest control services from Pesticore. Please share details.";
 
 // ---------------- Services ----------------
 const existingServices = [

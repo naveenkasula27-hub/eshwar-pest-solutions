@@ -39,7 +39,7 @@ export default function Contact() {
             {[
               [Phone, "Call Us", business.phoneDisplay, `tel:${business.phone}`],
               [MessageCircle, "WhatsApp", "Chat instantly", waLink("Hello! I'd like to ask about your pest control services.")],
-              [Mail, "Email", business.email, `mailto:${business.email}`],
+              ...(business.email ? [[Mail, "Email", business.email, `mailto:${business.email}`]] : []),
             ].map(([Icon, label, val, href], i) => (
               <motion.a
                 key={label}
