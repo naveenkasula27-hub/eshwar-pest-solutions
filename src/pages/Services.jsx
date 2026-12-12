@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { useLocation } from "react-router-dom";
 import { Building2, CheckCircle2, House, ArrowRight } from "lucide-react";
 import ServiceCard from "../components/ServiceCard";
 import ServiceCategoryFilter from "../components/ServiceCategoryFilter";
@@ -29,7 +30,11 @@ const categoryDetails = {
 };
 
 export default function Services() {
-  const [category, setCategory] = useState("residential");
+  const location = useLocation();
+  const [category, setCategory] = useState(location.hash === "#commercial" ? "commercial" : "residential");
+  useEffect(() => {
+    setCategory(location.hash === "#commercial" ? "commercial" : "residential");
+  }, [location.hash]);
   const detail = categoryDetails[category];
   const Icon = detail.icon;
   const visibleServices = servicesForCategory(category);

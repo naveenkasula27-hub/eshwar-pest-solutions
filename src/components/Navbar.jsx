@@ -1,21 +1,42 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { Menu, X, Phone, ChevronDown } from "lucide-react";
-import { business } from "../data/site";
+import { Menu, X, Phone, ChevronDown, ArrowRight } from "lucide-react";
+import { business, services } from "../data/site";
 
 const navLinks = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About" },
-  { to: "/services", label: "Services" },
   { to: "/pricing", label: "Pricing" },
   { to: "/sectors", label: "Sectors" },
-  { to: "/branches", label: "Branches" },
   { to: "/contact", label: "Contact" },
 ];
+
+const residentialServices = services.filter((service) => service.categories.includes("residential")).slice(0, 9);
+const commercialGroups = [
+  { title: "Corporate & workplaces", items: ["Office & corporate pest management", "IT parks & technology workplaces", "Retail & shopping spaces", "Commercial complexes"] },
+  { title: "Food & hospitality", items: ["Restaurant pest management", "Hotel & hospitality protection", "Food processing & storage"] },
+  { title: "Industrial & logistics", items: ["Manufacturing facilities", "Pharmaceutical sites", "Warehouses & logistics"] },
+  { title: "Public & institutional", items: ["Healthcare facilities", "Educational institutions", "Public facilities"] },
+];
+
+function ServiceLink({ children, to = "/services#commercial", onClick }) {
+  return <Link to={to} onClick={onClick} className="flex items-center gap-2 rounded-lg px-2 py-2 text-sm text-ink/70 hover:bg-brand/10 hover:text-brand transition-colors"><ArrowRight size={14} className="shrink-0" />{children}</Link>;
+}
+
+function CommercialMenu({ onNavigate }) {
+  return <div className="grid md:grid-cols-2 gap-x-6 gap-y-5">
+    {commercialGroups.map((group) => <div key={group.title}>
+      <p className="mb-1 px-2 text-[11px] font-bold uppercase tracking-widest text-slate">{group.title}</p>
+      {group.items.map((item) => <ServiceLink key={item} onClick={onNavigate}>{item}</ServiceLink>)}
+    </div>)}
+  </div>;
+}
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [desktopMenu, setDesktopMenu] = useState(null);
+  const [mobileMenu, setMobileMenu] = useState("residential");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -23,105 +44,52 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const closeMenus = () => { setOpen(false); setDesktopMenu(null); };
+
   return (
-    <header
-      className={`sticky top-0 z-50 transition-all duration-300 ${
-        scrolled ? "bg-paper/95 backdrop-blur shadow-md" : "bg-paper/70 backdrop-blur-sm"
-      }`}
-    >
+    <header className={`sticky top-0 z-50 transition-all duration-300 ${scrolled ? "bg-paper/95 backdrop-blur shadow-md" : "bg-paper/70 backdrop-blur-sm"}`}>
       <div className="max-w-7xl mx-auto px-5 md:px-8">
         <div className="flex items-center justify-between h-16 md:h-20">
-          <Link to="/" className="flex items-center gap-2 shrink-0">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-brand to-brand-light flex items-center justify-center shadow-lg shadow-brand/30">
-              <span className="text-paper font-display font-bold text-lg">P</span>
-            </div>
-            <div className="leading-tight text-left">
-              <p className="font-display font-bold text-ink text-base md:text-lg">
-                {business.name}
-              </p>
-              <p className="text-[11px] text-ink/50 -mt-0.5 hidden sm:block">
-                Hyderabad &amp; Telangana
-              </p>
-            </div>
+          <Link to="/" className="flex items-center gap-2 shrink-0" onClick={closeMenus}>
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-brand to-brand-light flex items-center justify-center shadow-lg shadow-brand/30"><span className="text-paper font-display font-bold text-lg">P</span></div>
+            <div className="leading-tight text-left"><p className="font-display font-bold text-ink text-base md:text-lg">{business.name}</p><p className="text-[11px] text-ink/50 -mt-0.5 hidden sm:block">Hyderabad &amp; Telangana</p></div>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-7">
-            {navLinks.map((l) => (
-              <NavLink
-                key={l.to}
-                to={l.to}
-                className={({ isActive }) =>
-                  `text-sm font-medium transition-colors relative py-2 ${
-                    isActive ? "text-brand" : "text-ink/70 hover:text-brand"
-                  }`
-                }
-              >
-                {l.label}
-              </NavLink>
-            ))}
+          <nav className="hidden lg:flex items-center gap-5" aria-label="Main navigation">
+            {navLinks.slice(0, 2).map((link) => <NavLink key={link.to} to={link.to} className={({ isActive }) => `text-sm font-medium py-2 ${isActive ? "text-brand" : "text-ink/70 hover:text-brand"}`}>{link.label}</NavLink>)}
+            {[
+              ["residential", "Residential"],
+              ["commercial", "Commercial"],
+            ].map(([key, label]) => <div key={key} className="relative">
+              <button type="button" onClick={() => setDesktopMenu(desktopMenu === key ? null : key)} aria-expanded={desktopMenu === key} className={`inline-flex items-center gap-1 py-2 text-sm font-medium ${desktopMenu === key ? "text-brand" : "text-ink/70 hover:text-brand"}`}>{label}<ChevronDown size={15} className={desktopMenu === key ? "rotate-180" : ""} /></button>
+              {desktopMenu === key && <div className={`absolute top-full z-50 mt-3 rounded-2xl border border-ink/10 bg-paper p-5 shadow-2xl ${key === "commercial" ? "w-[620px] -left-56" : "w-[330px] -left-20"}`}>
+                <div className="mb-4 border-b border-ink/10 pb-3"><p className="font-display text-base font-bold text-ink">{label} pest control</p><p className="mt-1 text-xs leading-relaxed text-ink/55">{key === "residential" ? "Targeted protection for apartments, villas and independent homes." : "Scheduled, site-specific protection for workplaces and facilities."}</p></div>
+                {key === "residential" ? <div className="grid grid-cols-2 gap-x-3">{residentialServices.map((service) => <ServiceLink key={service.slug} to={`/services/${service.slug}`} onClick={closeMenus}>{service.name}</ServiceLink>)}</div> : <CommercialMenu onNavigate={closeMenus} />}
+                <Link to={`/services#${key}`} onClick={closeMenus} className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-brand text-sm font-bold text-paper py-3">Explore {label.toLowerCase()} services <ArrowRight size={15} /></Link>
+              </div>}
+            </div>)}
+            {navLinks.slice(2).map((link) => <NavLink key={link.to} to={link.to} className={({ isActive }) => `text-sm font-medium py-2 ${isActive ? "text-brand" : "text-ink/70 hover:text-brand"}`}>{link.label}</NavLink>)}
           </nav>
 
-          <div className="hidden lg:flex items-center gap-3">
-            <a
-              href={`tel:${business.phone}`}
-              className="flex items-center gap-2 text-sm font-semibold text-ink/80 hover:text-brand transition-colors"
-            >
-              <Phone size={16} />
-              {business.phoneDisplay}
-            </a>
-            <Link
-              to="/booking"
-              className="inline-flex items-center gap-1.5 bg-accent hover:bg-accent-dark text-paper text-sm font-semibold px-5 py-2.5 rounded-full transition-all shadow-lg shadow-accent/30 hover:scale-105"
-            >
-              Book Now
-            </Link>
-          </div>
-
-          <button
-            className="lg:hidden p-2 text-ink"
-            onClick={() => setOpen(!open)}
-            aria-label="Toggle menu"
-          >
-            {open ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          <div className="hidden lg:flex items-center gap-3"><a href={`tel:${business.phone}`} className="flex items-center gap-2 text-sm font-semibold text-ink/80 hover:text-brand"><Phone size={16} />{business.phoneDisplay}</a><Link to="/booking" className="inline-flex items-center gap-1.5 bg-accent hover:bg-accent-dark text-paper text-sm font-semibold px-5 py-2.5 rounded-full transition-all shadow-lg shadow-accent/30 hover:scale-105">Book Now</Link></div>
+          <button className="lg:hidden p-2 text-ink" onClick={() => setOpen(!open)} aria-label="Toggle menu">{open ? <X size={24} /> : <Menu size={24} />}</button>
         </div>
       </div>
 
-      {open && (
-        <div className="lg:hidden bg-paper border-t border-ink/10 px-5 pb-6 pt-2">
-          <nav className="flex flex-col gap-1">
-            {navLinks.map((l) => (
-              <NavLink
-                key={l.to}
-                to={l.to}
-                onClick={() => setOpen(false)}
-                className={({ isActive }) =>
-                  `py-3 text-base font-medium border-b border-ink/5 ${
-                    isActive ? "text-brand" : "text-ink/80"
-                  }`
-                }
-              >
-                {l.label}
-              </NavLink>
-            ))}
-          </nav>
-          <div className="flex gap-3 mt-4">
-            <a
-              href={`tel:${business.phone}`}
-              className="flex-1 text-center border-2 border-brand text-brand font-semibold py-3 rounded-full"
-            >
-              Call Now
-            </a>
-            <Link
-              to="/booking"
-              onClick={() => setOpen(false)}
-              className="flex-1 text-center bg-accent text-paper font-semibold py-3 rounded-full"
-            >
-              Book Now
-            </Link>
-          </div>
-        </div>
-      )}
+      {open && <div className="lg:hidden max-h-[calc(100vh-4rem)] overflow-y-auto bg-paper border-t border-ink/10 px-5 pb-6 pt-3">
+        <nav className="flex flex-col gap-1">
+          {navLinks.slice(0, 2).map((link) => <NavLink key={link.to} to={link.to} onClick={closeMenus} className={({ isActive }) => `py-3 text-base font-medium border-b border-ink/5 ${isActive ? "text-brand" : "text-ink/80"}`}>{link.label}</NavLink>)}
+          {["residential", "commercial"].map((key) => <div key={key} className="border-b border-ink/5 py-2">
+            <button type="button" className="flex w-full items-center justify-between py-2 text-left text-base font-bold text-ink" onClick={() => setMobileMenu(mobileMenu === key ? null : key)} aria-expanded={mobileMenu === key}>{key === "residential" ? "Residential pest control" : "Commercial pest control"}<ChevronDown size={19} className={mobileMenu === key ? "rotate-180" : ""} /></button>
+            {mobileMenu === key && <div className="pb-2 pt-1">
+              {key === "residential" ? residentialServices.map((service) => <ServiceLink key={service.slug} to={`/services/${service.slug}`} onClick={closeMenus}>{service.name}</ServiceLink>) : <CommercialMenu onNavigate={closeMenus} />}
+              <Link to={`/services#${key}`} onClick={closeMenus} className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-brand text-paper font-bold py-3">View all {key} services <ArrowRight size={16} /></Link>
+            </div>}
+          </div>)}
+          {navLinks.slice(2).map((link) => <NavLink key={link.to} to={link.to} onClick={closeMenus} className={({ isActive }) => `py-3 text-base font-medium border-b border-ink/5 ${isActive ? "text-brand" : "text-ink/80"}`}>{link.label}</NavLink>)}
+        </nav>
+        <div className="flex gap-3 mt-4"><a href={`tel:${business.phone}`} className="flex-1 text-center border-2 border-brand text-brand font-semibold py-3 rounded-full">Call Now</a><Link to="/booking" onClick={closeMenus} className="flex-1 text-center bg-accent text-paper font-semibold py-3 rounded-full">Book Now</Link></div>
+      </div>}
     </header>
   );
 }
