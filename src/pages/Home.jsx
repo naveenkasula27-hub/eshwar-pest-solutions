@@ -9,17 +9,23 @@ import {
   Leaf, Award, ArrowRight, Star, CheckCircle2, Phone,
 } from "lucide-react";
 import SectionHeading from "../components/SectionHeading";
-import TiltCard from "../components/TiltCard";
 import AnimatedCounter from "../components/AnimatedCounter";
 import Faq from "../components/Faq";
 import PestPlanExplorer from "../components/PestPlanExplorer";
 import Icon from "../components/IconMap";
 import {
-  business, services, sectors, whyChooseUs, process, faqs, testimonials,
+  business, sectors, whyChooseUs, process, faqs, testimonials,
   waLink, defaultWaMessage,
 } from "../data/site";
 import inspectionKitchen from "../assets/photos/inspection-kitchen.jpg";
 import technicianWebp from "../assets/photos/technician-hero.webp";
+
+const featuredServices = {
+  residential: servicesForCategory("residential"),
+  commercial: servicesForCategory("commercial")
+    .filter(({ categories }) => !categories.includes("residential"))
+    .sort((left, right) => Number(left.priceFrom != null) - Number(right.priceFrom != null)),
+};
 
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
@@ -28,7 +34,6 @@ const fadeUp = {
 
 export default function Home() {
   const [category, setCategory] = useState("residential");
-  const visibleServices = servicesForCategory(category);
   return (
     <div>
       {/* ---------------- HERO ---------------- */}
@@ -96,6 +101,11 @@ export default function Home() {
                 height="1050"
               />
             </picture>
+            <div className="hero-inspection" aria-hidden="true">
+              <Icon name="Bug" className="hero-inspection-pest" />
+              <span className="hero-inspection-beam" />
+              <Icon name="ShieldCheck" className="hero-inspection-shield" />
+            </div>
             <div className="hero-label"><strong>Care for every corner.</strong><span>Homes · Workplaces · Businesses</span></div>
           </motion.div>
         </div>
@@ -201,7 +211,7 @@ export default function Home() {
             desc="Every common pest problem, covered — from a single room to a full commercial property."
           />
           <ServiceCategoryFilter value={category} onChange={setCategory} />
-          <ServiceCarousel key={category} services={visibleServices} />
+          <ServiceCarousel key={category} services={featuredServices[category]} />
         </div>
       </section>
 
