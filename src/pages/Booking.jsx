@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Check, ChevronLeft, ChevronRight, Phone, MessageCircle, CheckCircle2 } from "lucide-react";
+import { deepCleaningCategories } from "../data/deepCleaning";
 import { services, hyderabadAreas, telanganaDistricts, business } from "../data/site";
 
 const steps = ["Service", "Location", "Schedule", "Your Details"];
@@ -121,8 +122,15 @@ export default function Booking() {
                         className="w-full border border-ink/15 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand"
                       >
                         <option value="">Select a service</option>
-                        {services.map((s) => (
-                          <option key={s.slug} value={s.name}>{s.name}</option>
+                        <optgroup label="Pest Control">
+                          {services.map((s) => <option key={s.slug} value={s.name}>{s.name}</option>)}
+                        </optgroup>
+                        {deepCleaningCategories.map((category) => (
+                          <optgroup key={category.id} label={category.title}>
+                            {category.groups.flatMap(({ items }) => items.map((item) => (
+                              <option key={item.slug} value={item.name}>{item.name}</option>
+                            )))}
+                          </optgroup>
                         ))}
                         <option value="Not sure / General Inspection">Not sure / General Inspection</option>
                       </select>

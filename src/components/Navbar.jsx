@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { Menu, X, Phone, ChevronDown, ArrowRight } from "lucide-react";
 import { commercialServiceGroups } from "../data/commercialServices";
+import { deepCleaningCategories } from "../data/deepCleaning";
 import { business, servicesForCategory } from "../data/site";
 
 const navLinks = [
@@ -31,6 +32,40 @@ function CommercialMenu({ onNavigate }) {
   </div>;
 }
 
+function DeepCleaningMenu({ onNavigate }) {
+  return (
+    <div className="space-y-2">
+      {deepCleaningCategories.map((category) => (
+        <details key={category.id} className="group rounded-xl border border-ink/10 px-3 py-1">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-2 text-sm font-semibold text-ink">
+            {category.title}
+            <ChevronDown size={16} className="shrink-0 group-open:rotate-180" aria-hidden="true" />
+          </summary>
+          <div className="space-y-3 pb-2">
+            {category.groups.map((group) => (
+              <div key={group.id}>
+                {group.title && <p className="mb-1 px-2 text-[11px] font-bold uppercase tracking-widest text-slate">{group.title}</p>}
+                {group.items.map((service) => (
+                  <ServiceLink key={service.slug} to={"/deep-cleaning#" + service.slug} onClick={onNavigate}>
+                    {service.name}
+                  </ServiceLink>
+                ))}
+              </div>
+            ))}
+            <Link
+              to={"/deep-cleaning#" + category.id}
+              onClick={onNavigate}
+              className="block rounded-lg bg-brand-dark px-3 py-2 text-center text-sm font-semibold text-paper"
+            >
+              View all {category.label.toLowerCase()} cleaning services
+            </Link>
+          </div>
+        </details>
+      ))}
+    </div>
+  );
+}
+
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -54,7 +89,7 @@ export default function Navbar() {
             <div className="leading-tight text-left"><p className="font-display font-bold text-ink text-base md:text-lg">{business.name}</p><p className="text-[11px] text-ink/50 -mt-0.5 hidden sm:block">Hyderabad &amp; Telangana</p></div>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-5" aria-label="Main navigation">
+          <nav className="hidden lg:flex items-center gap-3 xl:gap-5" aria-label="Main navigation">
             {navLinks.slice(0, 2).map((link) => <NavLink key={link.to} to={link.to} className={({ isActive }) => `text-sm font-medium py-2 ${isActive ? "text-brand" : "text-ink/70 hover:text-brand"}`}>{link.label}</NavLink>)}
             {[
               ["residential", "Residential"],
@@ -67,10 +102,25 @@ export default function Navbar() {
                 <Link to={`/services#${key}`} onClick={closeMenus} className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-brand text-sm font-bold text-paper py-3">Explore {label.toLowerCase()} services <ArrowRight size={15} /></Link>
               </div>}
             </div>)}
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setDesktopMenu(desktopMenu === "deep-cleaning" ? null : "deep-cleaning")}
+                aria-expanded={desktopMenu === "deep-cleaning"}
+                className="inline-flex items-center gap-1 whitespace-nowrap py-2 text-sm font-medium text-ink/70 hover:text-brand aria-expanded:text-brand"
+              >
+                Deep Cleaning <ChevronDown size={15} className={desktopMenu === "deep-cleaning" ? "rotate-180" : ""} aria-hidden="true" />
+              </button>
+              {desktopMenu === "deep-cleaning" && (
+                <div className="absolute top-full left-1/2 z-50 mt-3 max-h-[calc(100dvh-7rem)] w-[28rem] -translate-x-1/2 overflow-y-auto overscroll-contain rounded-2xl border border-ink/10 bg-paper p-4 shadow-2xl">
+                  <DeepCleaningMenu onNavigate={closeMenus} />
+                </div>
+              )}
+            </div>
             {navLinks.slice(2).map((link) => <NavLink key={link.to} to={link.to} className={({ isActive }) => `text-sm font-medium py-2 ${isActive ? "text-brand" : "text-ink/70 hover:text-brand"}`}>{link.label}</NavLink>)}
           </nav>
 
-          <div className="hidden lg:flex items-center gap-3"><a href={`tel:${business.phone}`} className="flex items-center gap-2 text-sm font-semibold text-ink/80 hover:text-brand"><Phone size={16} />{business.phoneDisplay}</a><Link to="/booking" className="inline-flex items-center gap-1.5 bg-accent hover:bg-accent-dark text-paper text-sm font-semibold px-5 py-2.5 rounded-full transition-all shadow-lg shadow-accent/30 hover:scale-105">Book Now</Link></div>
+          <div className="hidden lg:flex items-center gap-3"><a href={`tel:${business.phone}`} className="flex items-center gap-2 whitespace-nowrap text-sm font-semibold text-ink/80 hover:text-brand" aria-label="Call Pesticore"><Phone size={16} aria-hidden="true" /><span className="hidden xl:inline">{business.phoneDisplay}</span></a><Link to="/booking" className="inline-flex items-center gap-1.5 bg-accent hover:bg-accent-dark text-paper text-sm font-semibold px-5 py-2.5 rounded-full transition-all shadow-lg shadow-accent/30 hover:scale-105">Book Now</Link></div>
           <button className="lg:hidden p-2 text-ink" onClick={() => setOpen(!open)} aria-label="Toggle menu">{open ? <X size={24} /> : <Menu size={24} />}</button>
         </div>
       </div>
@@ -85,6 +135,17 @@ export default function Navbar() {
               <Link to={`/services#${key}`} onClick={closeMenus} className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-brand text-paper font-bold py-3">View all {key} services <ArrowRight size={16} /></Link>
             </div>}
           </div>)}
+          <div className="border-b border-ink/5 py-2">
+            <button
+              type="button"
+              className="flex w-full items-center justify-between py-2 text-left text-base font-bold text-ink"
+              onClick={() => setMobileMenu(mobileMenu === "deep-cleaning" ? null : "deep-cleaning")}
+              aria-expanded={mobileMenu === "deep-cleaning"}
+            >
+              Deep Cleaning <ChevronDown size={19} className={mobileMenu === "deep-cleaning" ? "rotate-180" : ""} aria-hidden="true" />
+            </button>
+            {mobileMenu === "deep-cleaning" && <DeepCleaningMenu onNavigate={closeMenus} />}
+          </div>
           {navLinks.slice(2).map((link) => <NavLink key={link.to} to={link.to} onClick={closeMenus} className={({ isActive }) => `py-3 text-base font-medium border-b border-ink/5 ${isActive ? "text-brand" : "text-ink/80"}`}>{link.label}</NavLink>)}
         </nav>
         <div className="flex gap-3 mt-4"><a href={`tel:${business.phone}`} className="flex-1 text-center border-2 border-brand text-brand font-semibold py-3 rounded-full">Call Now</a><Link to="/booking" onClick={closeMenus} className="flex-1 text-center bg-accent text-paper font-semibold py-3 rounded-full">Book Now</Link></div>

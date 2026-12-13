@@ -8,6 +8,7 @@ import Home from "./pages/Home";
 
 const About = lazy(() => import("./pages/About"));
 const Services = lazy(() => import("./pages/Services"));
+const DeepCleaning = lazy(() => import("./pages/DeepCleaning"));
 const ServiceDetail = lazy(() => import("./pages/ServiceDetail"));
 const Pricing = lazy(() => import("./pages/Pricing"));
 const Sectors = lazy(() => import("./pages/Sectors"));
@@ -38,6 +39,7 @@ export default function App() {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/about" element={<About />} />
+              <Route path="/deep-cleaning" element={<DeepCleaning />} />
               <Route path="/services" element={<Services />} />
               <Route path="/services/:slug" element={<ServiceDetail />} />
               <Route path="/pricing" element={<Pricing />} />

@@ -4,7 +4,7 @@ import { defineConfig } from 'vite'
 import { services } from './src/data/site.js'
 
 const siteOrigin = 'https://www.pesticore.com'
-const publicPaths = ['/', '/about', '/services', '/pricing', '/sectors', '/branches', '/booking', '/contact']
+const publicPaths = ['/', '/about', '/services', '/deep-cleaning', '/pricing', '/sectors', '/branches', '/booking', '/contact']
 
 const sitemap = {
   name: 'pesticore-sitemap',
