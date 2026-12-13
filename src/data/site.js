@@ -476,12 +476,14 @@ export const pricingPlans = [
 ];
 
 // ---------------- Branch offices ----------------
+export const headOffice = {
+  name: "Jubilee Hills Branch (Head Office)",
+  address: "4TH Floor, Aparna Astute, Jubilee Hills, Shaikpet, Hyderabad, Telangana 500096",
+  mapLink: "https://www.google.com/maps?cid=7947960913716723537",
+};
+
 export const branches = [
-  {
-    name: "Kukatpally Branch (Head Office)",
-    address: "3rd Floor, Srinivasa Towers, KPHB Phase 3, Kukatpally, Hyderabad, Telangana - 500072",
-    mapLink: "https://maps.google.com/?q=Kukatpally+Hyderabad",
-  },
+  headOffice,
   {
     name: "Madhapur / Gachibowli Branch",
     address: "Plot 44, Inorbit Mall Road, Madhapur, Hyderabad, Telangana - 500081",

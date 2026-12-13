@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin } from "lucide-react";
-import { business, services, hyderabadAreas, telanganaDistricts } from "../data/site";
+import { business, headOffice, services, hyderabadAreas, telanganaDistricts } from "../data/site";
 
 const FacebookGlyph = (props) => (
   <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
@@ -107,7 +107,7 @@ export default function Footer() {
               </li>}
               <li className="flex items-start gap-2">
                 <MapPin size={16} className="mt-0.5 shrink-0" />
-                <span>Kukatpally, Hyderabad, Telangana</span>
+                <a href={headOffice.mapLink} target="_blank" rel="noreferrer">{headOffice.address}</a>
               </li>
             </ul>
           </div>

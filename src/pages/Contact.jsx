@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Phone, Mail, MapPin, Clock, MessageCircle, CheckCircle2 } from "lucide-react";
-import { business, branches, waLink } from "../data/site";
+import { business, branches, headOffice, waLink } from "../data/site";
 
 export default function Contact() {
   const [form, setForm] = useState({ name: "", phone: "", email: "", message: "" });
@@ -159,8 +159,8 @@ export default function Contact() {
 
             <div className="mt-6 rounded-2xl overflow-hidden border border-ink/5 shadow-sm">
               <iframe
-                title="Service area map"
-                src="https://maps.google.com/maps?q=Kukatpally%2C%20Hyderabad&t=&z=11&ie=UTF8&iwloc=&output=embed"
+                title="Pesticore head office on Google Maps"
+                src={`https://maps.google.com/maps?q=${encodeURIComponent(headOffice.address)}&z=17&output=embed`}
                 className="w-full h-72"
                 loading="lazy"
               />
