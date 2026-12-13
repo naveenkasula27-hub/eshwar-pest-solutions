@@ -19,6 +19,7 @@ import {
   waLink, defaultWaMessage,
 } from "../data/site";
 import inspectionKitchen from "../assets/photos/inspection-kitchen.jpg";
+import technicianWebp from "../assets/photos/technician-hero.webp";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
@@ -85,7 +86,16 @@ export default function Home() {
             </motion.div>
           </motion.div>
           <motion.div className="hero-visual" initial={{opacity:0,y:30}} animate={{opacity:1,y:0}} transition={{duration:.8,delay:.15}}>
-            <img src={technician} alt="Illustrative pest management technician in protective equipment outside a home" fetchPriority="high" width="1400" height="1050"/>
+            <picture className="block">
+              <source srcSet={technicianWebp} type="image/webp" />
+              <img
+                src={technician}
+                alt="Illustrative pest management technician in protective equipment outside a home"
+                fetchPriority="high"
+                width="1400"
+                height="1050"
+              />
+            </picture>
             <div className="hero-label"><strong>Care for every corner.</strong><span>Homes · Workplaces · Businesses</span></div>
           </motion.div>
         </div>
