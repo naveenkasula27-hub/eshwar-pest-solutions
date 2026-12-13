@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin } from "lucide-react";
+import BrandLockup from "./BrandLockup";
 import { business, headOffice, services, hyderabadAreas, telanganaDistricts } from "../data/site";
 
 const FacebookGlyph = (props) => (
@@ -34,12 +35,9 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-5 md:px-8">
         <div className="grid md:grid-cols-4 gap-10 pb-12 border-b border-brand-light/10">
           <div>
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-brand to-brand-light flex items-center justify-center">
-                <span className="text-paper font-display font-bold">P</span>
-              </div>
-              <span className="font-display font-bold text-paper">{business.name}</span>
-            </div>
+            <Link to="/" className="mb-4 inline-flex">
+              <BrandLockup inverse />
+            </Link>
             <p className="text-sm leading-relaxed mb-5">
               Pest control for homes and businesses across Hyderabad and Telangana. Clear scope,
               eco-conscious treatments and warranty-backed protection.

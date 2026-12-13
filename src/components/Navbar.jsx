@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { Menu, X, Phone, ChevronDown, ArrowRight } from "lucide-react";
+import BrandLockup from "./BrandLockup";
 import { commercialServiceGroups } from "../data/commercialServices";
 import { deepCleaningCategories } from "../data/deepCleaning";
 import { business, servicesForCategory } from "../data/site";
@@ -84,9 +85,8 @@ export default function Navbar() {
     <header className={`sticky top-0 z-50 transition-all duration-300 ${scrolled ? "bg-paper/95 backdrop-blur shadow-md" : "bg-paper/70 backdrop-blur-sm"}`}>
       <div className="max-w-7xl mx-auto px-5 md:px-8">
         <div className="flex items-center justify-between h-16 md:h-20">
-          <Link to="/" className="flex items-center gap-2 shrink-0" onClick={closeMenus}>
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-brand to-brand-light flex items-center justify-center shadow-lg shadow-brand/30"><span className="text-paper font-display font-bold text-lg">P</span></div>
-            <div className="leading-tight text-left"><p className="font-display font-bold text-ink text-base md:text-lg">{business.name}</p><p className="text-[11px] text-ink/50 -mt-0.5 hidden sm:block">Hyderabad &amp; Telangana</p></div>
+          <Link to="/" className="min-w-0 max-w-64" onClick={closeMenus}>
+            <BrandLockup />
           </Link>
 
           <nav className="hidden lg:flex items-center gap-3 xl:gap-5" aria-label="Main navigation">

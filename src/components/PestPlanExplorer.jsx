@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Check, ChevronLeft, ChevronRight, Building2, House, MessageCircle } from "lucide-react";
 import { Link } from "react-router-dom";
-import lizardPhoto from "../assets/photos/inspection-exterior.jpg";
+import lizardPhoto from "../assets/photos/residential/lizard-control.webp";
 import { serviceImage } from "../data/serviceImages";
 import { business, waLink } from "../data/site";
 
@@ -9,33 +9,33 @@ const services = {
   termite: {
     label: "Termite", photo: serviceImage({ slug: "termite-control" }),
     plans: [
-      { name: "Essential", prices: [3500, 4500, 5500, 6500, 7500], features: ["Site survey & targeted barrier treatment", "Drilling and injection where needed", "Floor and wall-joint protection", "1-year service warranty"] },
-      { name: "Complete", popular: true, prices: [6000, 8000, 10000, 12000, 15000], features: ["Everything in Essential", "Extended soil and perimeter treatment", "Wooden fixture protection", "2-year service warranty", "Scheduled six-month inspection"] },
-      { name: "Total Care", prices: [10000, 14000, 18000, 22000, 28000], features: ["Everything in Complete", "Whole-property protection plan", "Low-odour treatment options", "5-year service warranty", "Priority support"] },
+      { name: "Silver Care", prices: [3500, 4500, 5500, 6500, 7500], features: ["Site survey & targeted barrier treatment", "Drilling and injection where needed", "Floor and wall-joint protection", "1-year service warranty"] },
+      { name: "Gold Shield", popular: true, prices: [6000, 8000, 10000, 12000, 15000], features: ["Everything in Silver Care", "Extended soil and perimeter treatment", "Wooden fixture protection", "2-year service warranty", "Scheduled six-month inspection"] },
+      { name: "Diamond Elite", prices: [10000, 14000, 18000, 22000, 28000], features: ["Everything in Gold Shield", "Whole-property protection plan", "Low-odour treatment options", "5-year service warranty", "Priority support"] },
     ],
   },
   mosquito: {
     label: "Mosquito", photo: serviceImage({ slug: "mosquito-control" }),
     plans: [
-      { name: "Essential", prices: [1500, 2000, 2500, 3000, 3500], features: ["Indoor fogging and spray treatment", "Drainage and breeding-source inspection", "Low-odour formulations", "3-month service warranty"] },
-      { name: "Complete", popular: true, prices: [3500, 4500, 5500, 6500, 7500], features: ["Everything in Essential", "Outdoor fogging for garden and parking", "Larvicide treatment for drains and tanks", "6-month service warranty", "Follow-up every three months"] },
-      { name: "Total Care", prices: [6000, 8000, 10000, 12000, 15000], features: ["Everything in Complete", "Expanded source-control plan", "Annual seasonal treatment schedule", "1-year service warranty", "Priority support"] },
+      { name: "Silver Care", prices: [1500, 2000, 2500, 3000, 3500], features: ["Indoor fogging and spray treatment", "Drainage and breeding-source inspection", "Low-odour formulations", "3-month service warranty"] },
+      { name: "Gold Shield", popular: true, prices: [3500, 4500, 5500, 6500, 7500], features: ["Everything in Silver Care", "Outdoor fogging for garden and parking", "Larvicide treatment for drains and tanks", "6-month service warranty", "Follow-up every three months"] },
+      { name: "Diamond Elite", prices: [6000, 8000, 10000, 12000, 15000], features: ["Everything in Gold Shield", "Expanded source-control plan", "Annual seasonal treatment schedule", "1-year service warranty", "Priority support"] },
     ],
   },
   lizard: {
-    label: "Lizard", photo: { src: lizardPhoto, alt: "" },
+    label: "Lizard", photo: { src: lizardPhoto, alt: "House gecko on a wall beside a window", width: 640, height: 480 },
     plans: [
-      { name: "Essential", prices: [1500, 2000, 2500, 3000, 3500], features: ["Targeted spray and gel treatment", "Window and door focus", "Kitchen and balcony coverage", "3-month service warranty"] },
-      { name: "Complete", popular: true, prices: [3000, 4000, 5000, 6000, 7000], features: ["Everything in Essential", "Whole-home and parking-area treatment", "Eco-conscious repellents", "6-month service warranty", "Follow-up inspection"] },
-      { name: "Total Care", prices: [6000, 8000, 10000, 12000, 14000], features: ["Everything in Complete", "Proofing recommendations", "Extended coverage plan", "1-year service warranty", "Priority support"] },
+      { name: "Silver Care", prices: [1500, 2000, 2500, 3000, 3500], features: ["Targeted spray and gel treatment", "Window and door focus", "Kitchen and balcony coverage", "3-month service warranty"] },
+      { name: "Gold Shield", popular: true, prices: [3000, 4000, 5000, 6000, 7000], features: ["Everything in Silver Care", "Whole-home and parking-area treatment", "Eco-conscious repellents", "6-month service warranty", "Follow-up inspection"] },
+      { name: "Diamond Elite", prices: [6000, 8000, 10000, 12000, 14000], features: ["Everything in Gold Shield", "Proofing recommendations", "Extended coverage plan", "1-year service warranty", "Priority support"] },
     ],
   },
   rodent: {
     label: "Rat & Rodent", photo: serviceImage({ slug: "rodent-control" }),
     plans: [
-      { name: "Essential", prices: [2000, 2500, 3000, 3500, 4000], features: ["Trapping and baiting", "Glue-pad and trap method", "Entry-point identification", "3-month service warranty"] },
-      { name: "Complete", popular: true, prices: [4000, 5000, 6000, 7000, 8000], features: ["Everything in Essential", "Home, balcony and parking coverage", "Food-storage and kitchen safety treatment", "6-month service warranty", "Follow-up every three months"] },
-      { name: "Total Care", prices: [7000, 9000, 11000, 13000, 15000], features: ["Everything in Complete", "Rodent-proofing recommendations", "Humane options where suitable", "1-year service warranty", "Priority support"] },
+      { name: "Silver Care", prices: [2000, 2500, 3000, 3500, 4000], features: ["Trapping and baiting", "Glue-pad and trap method", "Entry-point identification", "3-month service warranty"] },
+      { name: "Gold Shield", popular: true, prices: [4000, 5000, 6000, 7000, 8000], features: ["Everything in Silver Care", "Home, balcony and parking coverage", "Food-storage and kitchen safety treatment", "6-month service warranty", "Follow-up every three months"] },
+      { name: "Diamond Elite", prices: [7000, 9000, 11000, 13000, 15000], features: ["Everything in Gold Shield", "Rodent-proofing recommendations", "Humane options where suitable", "1-year service warranty", "Priority support"] },
     ],
   },
 };
@@ -46,7 +46,7 @@ function PlanCard({ plan }) {
   return (
     <article className={`plan-card ${plan.popular ? "plan-card-featured" : ""}`}>
       {plan.popular && <span className="plan-pill">Recommended</span>}
-      <h3>{plan.name} Plan</h3>
+      <h3>{plan.name}</h3>
       <div className="plan-prices">
         {plan.prices.map((price, index) => <div key={price}><span>{index + 1} BHK</span><strong>{format(price)}</strong></div>)}
       </div>
@@ -70,7 +70,7 @@ export default function PestPlanExplorer({ compact = false }) {
         <div className="plan-tabs" role="tablist" aria-label="Pricing by pest type">
           {Object.entries(services).map(([key, service]) => <button key={key} role="tab" aria-selected={active === key} onClick={() => setActive(key)}>{service.label}</button>)}
         </div>
-        <div className="plan-visual">
+        <div className={active === "lizard" ? "plan-visual plan-visual-lizard" : "plan-visual"}>
           <img
             src={item.photo.src}
             srcSet={item.photo.srcSet}

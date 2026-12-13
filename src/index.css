@@ -188,6 +188,7 @@ h1,h2,h3,h4 { overflow-wrap: anywhere; }
 .plan-tabs button[aria-selected="true"] { background:#e3caa5; color:#112d4e; border-color:#e3caa5; }
 .plan-visual { display:grid; grid-template-columns:150px 1fr; gap:1rem; align-items:center; max-width:720px; padding:.75rem; margin:0 auto 2rem; background:rgb(249 247 247 / .1); border:1px solid rgb(219 226 239 / .2); border-radius:1.25rem; }
 .plan-visual img { width:150px; height:auto; aspect-ratio:16 / 9; border-radius:.85rem; object-fit:contain; }
+.plan-visual-lizard img { aspect-ratio:4 / 3; }
 .plan-visual span { display:block; color:#e3caa5; font-size:.78rem; text-transform:uppercase; letter-spacing:.1em; font-weight:700; margin-bottom:.35rem; }
 .plan-visual strong { font-size:1.02rem; }
 .plan-track { display:flex; gap:1rem; overflow-x:auto; padding:1rem calc((100% - min(100%, 75rem))/2) 2rem; scroll-snap-type:x mandatory; scrollbar-width:thin; scrollbar-color:#ad8b73 #112d4e; }
