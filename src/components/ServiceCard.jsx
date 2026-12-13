@@ -13,7 +13,16 @@ export default function ServiceCard({ service }) {
           <h3 className="font-display font-semibold">{service.name}</h3>
         </div>
         <div className={image.showcase ? "service-photo service-photo--showcase" : "service-photo"}>
-          <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+          <img
+            src={image.src}
+            srcSet={image.srcSet}
+            sizes={image.sizes}
+            alt={image.alt}
+            width={image.width}
+            height={image.height}
+            loading="lazy"
+            decoding="async"
+          />
         </div>
         <div className="service-body">
           <p>{service.short}</p>

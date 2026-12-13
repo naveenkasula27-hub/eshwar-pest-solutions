@@ -23,7 +23,7 @@ export default function ServiceDetail() {
 
   if (!service) return <Navigate to={retiredCommercialServices.has(slug) ? "/services#commercial" : "/services"} replace />;
 
-  const image = serviceImage(service);
+  const image = serviceImage(service, "detail");
   const others = servicesForCategory(service.categories[0])
     .filter((item) => item.slug !== slug && item.commercialGroup === service.commercialGroup)
     .slice(0, 3);
@@ -54,6 +54,8 @@ export default function ServiceDetail() {
             <img
               className={image.showcase ? "detail-photo detail-photo--showcase mb-8" : "detail-photo mb-8"}
               src={image.src}
+              srcSet={image.srcSet}
+              sizes={image.sizes}
               alt={image.alt}
               width={image.width}
               height={image.height}
