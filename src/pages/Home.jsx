@@ -1,5 +1,6 @@
 import ServiceCarousel from "../components/ServiceCarousel";
-import { technician } from "../data/serviceImages";
+import HeroServiceCarousel from "../components/HeroServiceCarousel";
+import { serviceShowcaseImages } from "../data/serviceImages";
 import { useState } from "react";
 import ServiceCategoryFilter from "../components/ServiceCategoryFilter";
 import { servicesForCategory } from "../data/site";
@@ -18,7 +19,8 @@ import {
   waLink, defaultWaMessage,
 } from "../data/site";
 import inspectionKitchen from "../assets/photos/inspection-kitchen.jpg";
-import technicianWebp from "../assets/photos/technician-hero.webp";
+
+const showcaseServices = servicesForCategory("residential").filter(({ slug }) => Object.hasOwn(serviceShowcaseImages, slug));
 
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
@@ -83,24 +85,9 @@ export default function Home() {
               <span className="flex items-center gap-2"><CheckCircle2 size={16} /> Same-Day Service</span>
             </motion.div>
           </motion.div>
-          <motion.div className="hero-visual" initial={{opacity:0,y:30}} animate={{opacity:1,y:0}} transition={{duration:.8,delay:.15}}>
-            <picture className="block">
-              <source srcSet={technicianWebp} type="image/webp" />
-              <img
-                src={technician}
-                alt="Illustrative pest management technician in protective equipment outside a home"
-                fetchPriority="high"
-                width="1400"
-                height="1050"
-              />
-            </picture>
-            <div className="hero-inspection" aria-hidden="true">
-              <Icon name="Bug" className="hero-inspection-pest" />
-              <span className="hero-inspection-beam" />
-              <Icon name="ShieldCheck" className="hero-inspection-shield" />
-            </div>
-            <div className="hero-label"><strong>Care for every corner.</strong><span>Homes · Workplaces · Businesses</span></div>
-          </motion.div>
+          <div className="hero-visual">
+            <HeroServiceCarousel services={showcaseServices} />
+          </div>
         </div>
 
         <svg className="absolute bottom-0 left-0 w-full" viewBox="0 0 1440 80" fill="none" preserveAspectRatio="none">

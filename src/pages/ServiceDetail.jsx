@@ -51,9 +51,13 @@ export default function ServiceDetail() {
       <section className="py-16 md:py-24">
         <div className="max-w-5xl mx-auto px-5 md:px-8 grid md:grid-cols-3 gap-12">
           <div className="md:col-span-2">
-            <figure className="mb-8"><img className="detail-photo" src={image.src} alt={image.alt} width="1100" height="700"/>
-              {image.credit && <figcaption className="photo-credit">Photo (resized; displayed crop): {image.credit.author} · <a href={image.credit.url} target="_blank" rel="noreferrer">Wikimedia Commons</a> · <a href={image.credit.licenseUrl || image.credit.url} target="_blank" rel="noreferrer">{image.credit.license}</a></figcaption>}
-            </figure>
+            <img
+              className={image.showcase ? "detail-photo detail-photo--showcase mb-8" : "detail-photo mb-8"}
+              src={image.src}
+              alt={image.alt}
+              width={image.width}
+              height={image.height}
+            />
             <p className="text-lg text-ink/70 leading-relaxed mb-8">{service.description}</p>
 
             <h2 className="font-display font-bold text-xl text-ink mb-4">What's Included</h2>
