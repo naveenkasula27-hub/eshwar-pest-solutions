@@ -2,7 +2,10 @@ import kitchen from "../assets/photos/inspection-kitchen.jpg";
 import exterior from "../assets/photos/inspection-exterior.jpg";
 
 const photos = import.meta.glob("../assets/photos/showcase/*.webp", { eager: true, query: "?url", import: "default" });
-const commercialPhotos = import.meta.glob("../assets/photos/commercial/*.webp", { eager: true, query: "?url", import: "default" });
+const responsivePhotos = import.meta.glob(
+  ["../assets/photos/commercial/*.webp", "../assets/photos/residential/*.webp"],
+  { eager: true, query: "?url", import: "default" },
+);
 const commercialDescriptions = {
   "office-corporate-pest-management": "Pesticore technician inspecting the base of an office reception counter",
   "it-parks-technology-workplaces": "Pesticore technician inspecting a floor-level monitoring station in a technology office",
@@ -19,7 +22,19 @@ const commercialDescriptions = {
   "public-facilities": "Pesticore technician taking inspection notes in a public building lobby",
 };
 
-const descriptions = {
+const residentialDescriptions = {
+  "termite-control": "Termite mud tubes and damaged wood at the base of a door frame",
+  "cockroach-control": "Cockroaches beside a kitchen sink and cabinet",
+  "rodent-control": "Rat beside a gnawed cardboard box",
+  "bed-bug-control": "Bed bugs along the seam of a mattress",
+  "ant-control": "Trail of ants crossing a kitchen countertop",
+  "mosquito-control": "Mosquitoes around standing water in a shallow dish",
+  "wood-borer-control": "Wood-borer exit holes and fine dust on a wooden cabinet",
+  "anti-termite-piping": "Termite damage and mud tubes on an unfinished wooden door frame",
+  "general-pest-control": "Ants and a cockroach near a floor drain and door frame",
+};
+
+const showcaseDescriptions = {
   "termite-control": "Pesticore technician treating the base of a wooden door",
   "cockroach-control": "Pesticore technician applying gel inside a kitchen cabinet",
   "rodent-control": "Pesticore technician inspecting a rodent station outside a home",
@@ -32,7 +47,7 @@ const descriptions = {
 };
 
 export const serviceShowcaseImages = Object.fromEntries(
-  Object.entries(descriptions).map(([slug, alt]) => [slug, {
+  Object.entries(showcaseDescriptions).map(([slug, alt]) => [slug, {
     src: photos["../assets/photos/showcase/" + slug + ".webp"],
     alt,
     width: 1920,
@@ -42,27 +57,27 @@ export const serviceShowcaseImages = Object.fromEntries(
 );
 
 export function serviceImage(service, context = "card") {
-  if (service.commercialGroup) {
-    const prefix = "../assets/photos/commercial/" + service.slug;
-    const mobile = commercialPhotos[prefix + "-800.webp"];
-    const card = commercialPhotos[prefix + "-1200.webp"];
-    const banner = commercialPhotos[prefix + "-1920.webp"];
+  const category = service.commercialGroup ? "commercial" : "residential";
+  const prefix = "../assets/photos/" + category + "/" + service.slug;
+  const mobile = responsivePhotos[prefix + "-800.webp"];
+  const card = responsivePhotos[prefix + "-1200.webp"];
+  const banner = responsivePhotos[prefix + "-1920.webp"];
 
-    if (mobile && card && banner) {
-      const detail = context === "detail";
-      const candidates = mobile + " 800w, " + card + " 1200w";
-      return {
-        src: detail ? banner : card,
-        srcSet: detail ? candidates + ", " + banner + " 1920w" : candidates,
-        sizes: detail
-          ? "(min-width: 64rem) 40rem, (min-width: 48rem) 60vw, calc(100vw - 2.5rem)"
-          : "(min-width: 80rem) 24rem, (min-width: 1001px) 32vw, (min-width: 761px) 48vw, 85vw",
-        width: detail ? 1920 : 1200,
-        height: detail ? 1080 : 675,
-        alt: commercialDescriptions[service.slug],
-        showcase: true,
-      };
-    }
+  if (mobile && card && banner) {
+    const detail = context === "detail";
+    const candidates = mobile + " 800w, " + card + " 1200w";
+    const descriptions = service.commercialGroup ? commercialDescriptions : residentialDescriptions;
+    return {
+      src: detail ? banner : card,
+      srcSet: detail ? candidates + ", " + banner + " 1920w" : candidates,
+      sizes: detail
+        ? "(min-width: 64rem) 40rem, (min-width: 48rem) 60vw, calc(100vw - 2.5rem)"
+        : "(min-width: 80rem) 24rem, (min-width: 1001px) 32vw, (min-width: 761px) 48vw, 85vw",
+      width: detail ? 1920 : 1200,
+      height: detail ? 1080 : 675,
+      alt: descriptions[service.slug],
+      showcase: true,
+    };
   }
 
   return serviceShowcaseImages[service.slug] ?? {

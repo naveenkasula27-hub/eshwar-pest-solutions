@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useInView, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
 import { Link } from "react-router-dom";
-import { serviceImage } from "../data/serviceImages";
+import { serviceShowcaseImages } from "../data/serviceImages";
 
 const slideDelay = 5000;
 
@@ -61,7 +61,7 @@ export default function HeroServiceCarousel({ services }) {
     >
       <div ref={track} className="hero-service-track" onScroll={updateActive}>
         {services.map((service, index) => {
-          const image = serviceImage(service);
+          const image = serviceShowcaseImages[service.slug];
           return (
             <div
               key={service.slug}

@@ -2,12 +2,12 @@ import { useState } from "react";
 import { Check, ChevronLeft, ChevronRight, Building2, House, MessageCircle } from "lucide-react";
 import { Link } from "react-router-dom";
 import lizardPhoto from "../assets/photos/inspection-exterior.jpg";
-import { serviceShowcaseImages } from "../data/serviceImages";
+import { serviceImage } from "../data/serviceImages";
 import { business, waLink } from "../data/site";
 
 const services = {
   termite: {
-    label: "Termite", photo: serviceShowcaseImages["termite-control"],
+    label: "Termite", photo: serviceImage({ slug: "termite-control" }),
     plans: [
       { name: "Essential", prices: [3500, 4500, 5500, 6500, 7500], features: ["Site survey & targeted barrier treatment", "Drilling and injection where needed", "Floor and wall-joint protection", "1-year service warranty"] },
       { name: "Complete", popular: true, prices: [6000, 8000, 10000, 12000, 15000], features: ["Everything in Essential", "Extended soil and perimeter treatment", "Wooden fixture protection", "2-year service warranty", "Scheduled six-month inspection"] },
@@ -15,7 +15,7 @@ const services = {
     ],
   },
   mosquito: {
-    label: "Mosquito", photo: serviceShowcaseImages["mosquito-control"],
+    label: "Mosquito", photo: serviceImage({ slug: "mosquito-control" }),
     plans: [
       { name: "Essential", prices: [1500, 2000, 2500, 3000, 3500], features: ["Indoor fogging and spray treatment", "Drainage and breeding-source inspection", "Low-odour formulations", "3-month service warranty"] },
       { name: "Complete", popular: true, prices: [3500, 4500, 5500, 6500, 7500], features: ["Everything in Essential", "Outdoor fogging for garden and parking", "Larvicide treatment for drains and tanks", "6-month service warranty", "Follow-up every three months"] },
@@ -31,7 +31,7 @@ const services = {
     ],
   },
   rodent: {
-    label: "Rat & Rodent", photo: serviceShowcaseImages["rodent-control"],
+    label: "Rat & Rodent", photo: serviceImage({ slug: "rodent-control" }),
     plans: [
       { name: "Essential", prices: [2000, 2500, 3000, 3500, 4000], features: ["Trapping and baiting", "Glue-pad and trap method", "Entry-point identification", "3-month service warranty"] },
       { name: "Complete", popular: true, prices: [4000, 5000, 6000, 7000, 8000], features: ["Everything in Essential", "Home, balcony and parking coverage", "Food-storage and kitchen safety treatment", "6-month service warranty", "Follow-up every three months"] },
@@ -71,7 +71,16 @@ export default function PestPlanExplorer({ compact = false }) {
           {Object.entries(services).map(([key, service]) => <button key={key} role="tab" aria-selected={active === key} onClick={() => setActive(key)}>{service.label}</button>)}
         </div>
         <div className="plan-visual">
-          <img src={item.photo.src} alt={item.photo.alt} width={item.photo.width} height={item.photo.height} loading="lazy" decoding="async" />
+          <img
+            src={item.photo.src}
+            srcSet={item.photo.srcSet}
+            sizes={item.photo.srcSet ? "(max-width: 640px) calc(100vw - 4rem), 150px" : undefined}
+            alt={item.photo.alt}
+            width={item.photo.width}
+            height={item.photo.height}
+            loading="lazy"
+            decoding="async"
+          />
           <div><span>{item.label} control</span><strong>Designed for Hyderabad homes and workplaces.</strong></div>
         </div>
         <div className="plan-track" aria-label={`${item.label} price plans`}>
