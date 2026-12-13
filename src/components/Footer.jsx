@@ -88,7 +88,7 @@ export default function Footer() {
               <li><Link to="/about" className="hover:text-brand-light transition-colors">About Us</Link></li>
               <li><Link to="/pricing" className="hover:text-brand-light transition-colors">Pricing</Link></li>
               <li><Link to="/sectors" className="hover:text-brand-light transition-colors">Sectors We Serve</Link></li>
-              <li><Link to="/branches" className="hover:text-brand-light transition-colors">Branches &amp; Areas</Link></li>
+              <li><Link to="/branches" className="hover:text-brand-light transition-colors">Office &amp; Areas</Link></li>
               <li><Link to="/booking" className="hover:text-brand-light transition-colors">Book a Visit</Link></li>
               <li><Link to="/contact" className="hover:text-brand-light transition-colors">Contact</Link></li>
             </ul>

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Phone, Mail, MapPin, Clock, MessageCircle, CheckCircle2 } from "lucide-react";
-import { business, branches, headOffice, waLink } from "../data/site";
+import { business, headOffice, waLink } from "../data/site";
 
 export default function Contact() {
   const [form, setForm] = useState({ name: "", phone: "", email: "", message: "" });
@@ -73,17 +73,13 @@ export default function Contact() {
             </div>
 
             <div className="pt-4">
-              <p className="text-sm font-semibold text-ink mb-3">Our Branches</p>
-              <div className="space-y-3">
-                {branches.map((b) => (
-                  <div key={b.name} className="flex gap-3 text-sm">
-                    <MapPin size={16} className="text-brand mt-0.5 shrink-0" />
-                    <div>
-                      <p className="font-medium text-ink/80">{b.name}</p>
-                      <p className="text-ink/50">{b.address}</p>
-                    </div>
-                  </div>
-                ))}
+              <p className="text-sm font-semibold text-ink mb-3">Our Office</p>
+              <div className="flex gap-3 text-sm">
+                <MapPin size={16} className="text-brand mt-0.5 shrink-0" />
+                <div>
+                  <p className="font-medium text-ink/80">{headOffice.name}</p>
+                  <p className="text-ink/50">{headOffice.address}</p>
+                </div>
               </div>
             </div>
           </div>

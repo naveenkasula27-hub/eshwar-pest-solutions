@@ -7,10 +7,10 @@ export const business = {
   tagline: "Pest-Free Homes & Businesses, Guaranteed",
   owner: "Pesticore Service Team",
   ownerTitle: "Service Team",
-  phoneDisplay: "+91 87906 67642",
-  phone: "+918790667642",
-  phoneRaw: "918790667642",
-  whatsapp: "918790667642",
+  phoneDisplay: "+91 85208 59993",
+  phone: "+918520859993",
+  phoneRaw: "918520859993",
+  whatsapp: "918520859993",
   email: null,
   established: 2024,
   experienceYears: 2,
@@ -475,26 +475,13 @@ export const pricingPlans = [
   },
 ];
 
-// ---------------- Branch offices ----------------
+// ---------------- Head office ----------------
 export const headOffice = {
   name: "Jubilee Hills Branch (Head Office)",
   address: "4TH Floor, Aparna Astute, Jubilee Hills, Shaikpet, Hyderabad, Telangana 500096",
   mapLink: "https://www.google.com/maps?cid=7947960913716723537",
 };
 
-export const branches = [
-  headOffice,
-  {
-    name: "Madhapur / Gachibowli Branch",
-    address: "Plot 44, Inorbit Mall Road, Madhapur, Hyderabad, Telangana - 500081",
-    mapLink: "https://maps.google.com/?q=Madhapur+Hyderabad",
-  },
-  {
-    name: "Secunderabad Branch",
-    address: "2-100, SP Road, Secunderabad, Telangana - 500003",
-    mapLink: "https://maps.google.com/?q=Secunderabad",
-  },
-];
 
 // ---------------- Hyderabad localities served ----------------
 export const hyderabadAreas = [

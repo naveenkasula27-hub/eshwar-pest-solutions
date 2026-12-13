@@ -36,7 +36,7 @@ properly split, cached assets the real build produces.
   starting price
 - `sectors` — the commercial/residential sectors served
 - `pricingPlans` — the 4 pricing cards on `/pricing`
-- `branches` — the 3 branch office addresses on `/branches` and `/contact`
+- `headOffice` — the Jubilee Hills address and Maps link used on `/branches` and `/contact`
 - `hyderabadAreas` — localities listed in the footer and the booking form's
   area dropdown
 - `telanganaDistricts` — all 33 districts listed on `/branches` and in the
@@ -54,8 +54,6 @@ No other file needs touching for day-to-day content updates.
       `teamSize` are estimates — confirm real figures
 - [ ] `pricingPlans` and each service's `priceFrom` are illustrative starting
       prices — confirm against your actual rate card
-- [ ] `branches` addresses are placeholders — replace with real office
-      addresses
 - [ ] Swap the Google Maps embed in `src/pages/Contact.jsx` for your actual
       office location
 - [ ] Add a real logo (currently a text "E" mark) and favicon
