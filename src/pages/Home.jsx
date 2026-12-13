@@ -3,7 +3,9 @@ import HeroServiceCarousel from "../components/HeroServiceCarousel";
 import { serviceShowcaseImages } from "../data/serviceImages";
 import { useState } from "react";
 import ServiceCategoryFilter from "../components/ServiceCategoryFilter";
-import { servicesForCategory } from "../data/site";
+import DeepCleaningCategory from "../components/DeepCleaningCategory";
+import { deepCleaningCategories } from "../data/deepCleaning";
+import { serviceCategories, servicesForCategory } from "../data/site";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
@@ -22,6 +24,12 @@ import inspectionKitchen from "../assets/photos/inspection-kitchen.jpg";
 
 const showcaseServices = servicesForCategory("residential").filter(({ slug }) => Object.hasOwn(serviceShowcaseImages, slug));
 
+const homepageServiceCategories = [
+  ...serviceCategories,
+  { id: "deep-cleaning", title: "Deep Cleaning Services" },
+];
+const cleaningFilters = deepCleaningCategories.map(({ id, title }) => ({ id, title }));
+
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
   show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
@@ -29,6 +37,8 @@ const fadeUp = {
 
 export default function Home() {
   const [category, setCategory] = useState("residential");
+  const [cleaningCategoryId, setCleaningCategoryId] = useState("residential");
+  const cleaningCategory = deepCleaningCategories.find(({ id }) => id === cleaningCategoryId);
   return (
     <div>
       {/* ---------------- HERO ---------------- */}
@@ -187,11 +197,28 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-5 md:px-8">
           <SectionHeading
             eyebrow="Our Services"
-            title="Complete Pest Control Solutions"
-            desc="Every common pest problem, covered — from a single room to a full commercial property."
+            title="Pest Control & Deep Cleaning"
+            desc="Explore services for your home, business or facility."
           />
-          <ServiceCategoryFilter value={category} onChange={setCategory} />
-          <ServiceCarousel key={category} services={servicesForCategory(category)} />
+          <ServiceCategoryFilter
+            value={category}
+            onChange={setCategory}
+            categories={homepageServiceCategories}
+            ariaLabel="Filter homepage services"
+          />
+          {category === "deep-cleaning" ? (
+            <div className="rounded-3xl border border-ink/10 bg-paper px-4 pb-7 pt-1 sm:px-6 md:px-8">
+              <ServiceCategoryFilter
+                value={cleaningCategoryId}
+                onChange={setCleaningCategoryId}
+                categories={cleaningFilters}
+                ariaLabel="Filter deep cleaning by property type"
+              />
+              <DeepCleaningCategory category={cleaningCategory} />
+            </div>
+          ) : (
+            <ServiceCarousel key={category} services={servicesForCategory(category)} />
+          )}
         </div>
       </section>
 
