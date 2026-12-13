@@ -1,0 +1,142 @@
+const groups = [
+  {
+    id: "corporate-workplaces",
+    title: "Corporate & workplaces",
+    items: [
+      {
+        slug: "office-corporate-pest-management",
+        name: "Office & corporate pest management",
+        icon: "Briefcase",
+        short: "Scheduled pest management for offices, meeting rooms and shared amenities.",
+        description: "We inspect pantries, utility rooms, storage and other pest-prone areas, then plan treatment visits around your office schedule.",
+        points: ["Pantry and shared-space inspections", "Monitoring of common pest entry points", "Scheduled follow-up visits"],
+      },
+      {
+        slug: "it-parks-technology-workplaces",
+        name: "IT parks & technology workplaces",
+        icon: "Workflow",
+        short: "Pest monitoring for technology campuses and sensitive work areas.",
+        description: "We identify pest access points around your buildings and coordinate service around secure rooms, employee schedules and facility access requirements.",
+        points: ["Campus and utility-area inspections", "Rodent monitoring near cable and service routes", "Visits coordinated with facility teams"],
+      },
+      {
+        slug: "retail-shopping-spaces",
+        name: "Retail & shopping spaces",
+        icon: "ShoppingBag",
+        short: "Pest management for shops, stockrooms and customer-facing premises.",
+        description: "We assess customer areas, stockrooms and delivery points, then plan visits around trading hours and stock movements.",
+        points: ["Stockroom and delivery-area checks", "Inspection of entrances and waste areas", "Service scheduled around trading hours"],
+      },
+      {
+        slug: "commercial-complexes",
+        name: "Commercial complexes",
+        icon: "Building2",
+        short: "Coordinated protection for multi-tenant buildings and shared areas.",
+        description: "We work with building management to inspect common areas and coordinate service across the parts of the property you manage.",
+        points: ["Inspection of shared areas and service corridors", "Monitoring near waste and loading areas", "Treatment schedules coordinated with building management"],
+      },
+    ],
+  },
+  {
+    id: "food-hospitality",
+    title: "Food & hospitality",
+    items: [
+      {
+        slug: "restaurant-pest-management",
+        name: "Restaurant pest management",
+        icon: "UtensilsCrossed",
+        short: "Pest management for restaurant kitchens, dining areas and storage.",
+        description: "We inspect food preparation areas, drains, deliveries and waste storage to pinpoint pest activity and plan visits around kitchen operations.",
+        points: ["Kitchen, drain and storeroom inspections", "Monitoring for flies, cockroaches and rodents", "Practical hygiene and exclusion recommendations"],
+      },
+      {
+        slug: "hotel-hospitality-protection",
+        name: "Hotel & hospitality protection",
+        icon: "BedDouble",
+        short: "Pest management for guest rooms, kitchens and back-of-house areas.",
+        description: "We coordinate inspections and treatment with front-desk and housekeeping teams so service can fit around room availability and guest activity.",
+        points: ["Guest-room and common-area inspections", "Checks in linen storage and back-of-house areas", "Scheduling coordinated with hospitality staff"],
+      },
+      {
+        slug: "food-processing-storage",
+        name: "Food processing & storage",
+        icon: "Snowflake",
+        short: "Monitoring for processing lines, storage areas and loading zones.",
+        description: "We assess pest risks at receiving, processing and storage points and agree on a service plan with your site team before treatment.",
+        points: ["Checks around receiving docks and stored goods", "Pest monitoring and service records", "Recommendations for sanitation and entry-point sealing"],
+      },
+    ],
+  },
+  {
+    id: "industrial-logistics",
+    title: "Industrial & logistics",
+    items: [
+      {
+        slug: "manufacturing-facilities",
+        name: "Manufacturing facilities",
+        icon: "Factory",
+        short: "Pest management for factories, production areas and utility spaces.",
+        description: "We inspect the perimeter, material storage and service areas, then work with your facility team to plan monitoring and treatment around production.",
+        points: ["Perimeter and utility-area inspections", "Monitoring at access and storage points", "Service visits scheduled around site operations"],
+      },
+      {
+        slug: "pharmaceutical-sites",
+        name: "Pharmaceutical sites",
+        icon: "HeartPulse",
+        short: "Pest monitoring and exclusion planned around site access requirements.",
+        description: "We agree on approved access areas, inspection schedules and service records with your facility team before starting work.",
+        points: ["Perimeter and approved-area inspections", "Entry-point and monitoring recommendations", "Service records for site review"],
+      },
+      {
+        slug: "warehouses-logistics",
+        name: "Warehouses & logistics",
+        icon: "Warehouse",
+        short: "Rodent and pest monitoring for warehouses, docks and distribution hubs.",
+        description: "We assess loading bays, perimeters and storage areas to identify pest entry points and schedule visits around loading and dispatch.",
+        points: ["Loading bay and perimeter inspections", "Rodent monitoring and exclusion recommendations", "Site-specific follow-up visits"],
+      },
+    ],
+  },
+  {
+    id: "public-institutional",
+    title: "Public & institutional",
+    items: [
+      {
+        slug: "healthcare-facilities",
+        name: "Healthcare facilities",
+        icon: "HeartPulse",
+        short: "Pest management coordinated with healthcare facility teams.",
+        description: "We work with facility staff to agree on inspection areas, access restrictions and service timing for patient and staff areas.",
+        points: ["Inspections of approved service and common areas", "Monitoring near storage and waste handling areas", "Service timing agreed with facility staff"],
+      },
+      {
+        slug: "educational-institutions",
+        name: "Educational institutions",
+        icon: "GraduationCap",
+        short: "Pest management for classrooms, canteens and campus facilities.",
+        description: "We inspect pest-prone areas with campus staff and schedule visits around classes, student access and campus activities.",
+        points: ["Canteen, classroom and storage inspections", "Pest monitoring in shared spaces", "Visits planned around campus schedules"],
+      },
+      {
+        slug: "public-facilities",
+        name: "Public facilities",
+        icon: "Building2",
+        short: "Scheduled pest management for shared public buildings and amenities.",
+        description: "We assess entrances, washrooms, waste areas and other shared spaces, then coordinate treatment with the site's operating hours.",
+        points: ["Inspection of public and back-of-house spaces", "Monitoring near entrances and waste areas", "Follow-up visits coordinated with site management"],
+      },
+    ],
+  },
+];
+
+export const commercialServiceGroups = groups.map(({ id, title, items }) => ({
+  id,
+  title,
+  items: items.map((service) => ({
+    ...service,
+    commercialGroup: id,
+    categories: ["commercial"],
+    priceFrom: null,
+    priceUnit: "Quote after site inspection",
+  })),
+}));

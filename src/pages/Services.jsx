@@ -4,6 +4,7 @@ import { useLocation } from "react-router-dom";
 import { Building2, CheckCircle2, House, ArrowRight } from "lucide-react";
 import ServiceCard from "../components/ServiceCard";
 import ServiceCategoryFilter from "../components/ServiceCategoryFilter";
+import { commercialServiceGroups } from "../data/commercialServices";
 import { servicesForCategory } from "../data/site";
 import homeInspection from "../assets/photos/inspection-kitchen.jpg";
 import commercialInspection from "../assets/photos/inspection-exterior.jpg";
@@ -37,7 +38,9 @@ export default function Services() {
   }, [location.hash]);
   const detail = categoryDetails[category];
   const Icon = detail.icon;
-  const visibleServices = servicesForCategory(category);
+  const catalogueGroups = category === "commercial"
+    ? commercialServiceGroups
+    : [{ id: "residential", items: servicesForCategory("residential") }];
 
   return (
     <div>
@@ -91,8 +94,15 @@ export default function Services() {
             <div><p className="text-xs font-bold uppercase tracking-widest text-brand mb-2">Service catalogue</p><h2 className="text-2xl md:text-3xl font-display font-bold text-ink">Explore {category === "residential" ? "home" : "business"} services</h2></div>
             <p className="hidden md:block text-sm text-ink/55 max-w-xs text-right">Select any service for treatment details, starting prices or a custom quote.</p>
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {visibleServices.map((service) => <ServiceCard key={service.slug} service={service} />)}
+          <div className="space-y-12">
+            {catalogueGroups.map(({ id, title, items }) => (
+              <div key={id}>
+                {title && <h3 className="mb-5 text-lg font-display font-bold text-ink">{title}</h3>}
+                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {items.map((service) => <ServiceCard key={service.slug} service={service} />)}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>

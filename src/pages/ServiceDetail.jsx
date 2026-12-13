@@ -3,16 +3,30 @@ import { useParams, Link, Navigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { CheckCircle2, Phone, ArrowRight } from "lucide-react";
 import Icon from "../components/IconMap";
-import { services, business, waLink } from "../data/site";
+import { services, servicesForCategory, business, waLink } from "../data/site";
+
+const retiredCommercialServices = new Set([
+  "fly-control",
+  "integrated-pest-management",
+  "warehouse-rodent-exclusion",
+  "food-premises-pest-management",
+  "industrial-bird-control",
+  "server-room-rodent-management",
+  "washroom-hygiene-drain-flies",
+  "after-hours-servicing",
+  "audit-compliance-reporting",
+]);
 
 export default function ServiceDetail() {
   const { slug } = useParams();
   const service = services.find((s) => s.slug === slug);
 
-  if (!service) return <Navigate to="/services" replace />;
+  if (!service) return <Navigate to={retiredCommercialServices.has(slug) ? "/services#commercial" : "/services"} replace />;
 
   const image = serviceImage(service);
-  const others = services.filter((s) => s.slug !== slug).slice(0, 3);
+  const others = servicesForCategory(service.categories[0])
+    .filter((item) => item.slug !== slug && item.commercialGroup === service.commercialGroup)
+    .slice(0, 3);
 
   return (
     <div>

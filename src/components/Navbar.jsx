@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { Menu, X, Phone, ChevronDown, ArrowRight } from "lucide-react";
-import { business, services } from "../data/site";
+import { commercialServiceGroups } from "../data/commercialServices";
+import { business, servicesForCategory } from "../data/site";
 
 const navLinks = [
   { to: "/", label: "Home" },
@@ -11,23 +12,21 @@ const navLinks = [
   { to: "/contact", label: "Contact" },
 ];
 
-const residentialServices = services.filter((service) => service.categories.includes("residential")).slice(0, 9);
-const commercialGroups = [
-  { title: "Corporate & workplaces", items: ["Office & corporate pest management", "IT parks & technology workplaces", "Retail & shopping spaces", "Commercial complexes"] },
-  { title: "Food & hospitality", items: ["Restaurant pest management", "Hotel & hospitality protection", "Food processing & storage"] },
-  { title: "Industrial & logistics", items: ["Manufacturing facilities", "Pharmaceutical sites", "Warehouses & logistics"] },
-  { title: "Public & institutional", items: ["Healthcare facilities", "Educational institutions", "Public facilities"] },
-];
+const residentialServices = servicesForCategory("residential").slice(0, 9);
 
-function ServiceLink({ children, to = "/services#commercial", onClick }) {
+function ServiceLink({ children, to, onClick }) {
   return <Link to={to} onClick={onClick} className="flex items-center gap-2 rounded-lg px-2 py-2 text-sm text-ink/70 hover:bg-brand/10 hover:text-brand transition-colors"><ArrowRight size={14} className="shrink-0" />{children}</Link>;
 }
 
 function CommercialMenu({ onNavigate }) {
   return <div className="grid md:grid-cols-2 gap-x-6 gap-y-5">
-    {commercialGroups.map((group) => <div key={group.title}>
+    {commercialServiceGroups.map((group) => <div key={group.id}>
       <p className="mb-1 px-2 text-[11px] font-bold uppercase tracking-widest text-slate">{group.title}</p>
-      {group.items.map((item) => <ServiceLink key={item} onClick={onNavigate}>{item}</ServiceLink>)}
+      {group.items.map((service) => (
+        <ServiceLink key={service.slug} to={`/services/${service.slug}`} onClick={onNavigate}>
+          {service.name}
+        </ServiceLink>
+      ))}
     </div>)}
   </div>;
 }

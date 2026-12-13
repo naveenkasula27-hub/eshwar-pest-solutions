@@ -20,13 +20,6 @@ import {
 import inspectionKitchen from "../assets/photos/inspection-kitchen.jpg";
 import technicianWebp from "../assets/photos/technician-hero.webp";
 
-const featuredServices = {
-  residential: servicesForCategory("residential"),
-  commercial: servicesForCategory("commercial")
-    .filter(({ categories }) => !categories.includes("residential"))
-    .sort((left, right) => Number(left.priceFrom != null) - Number(right.priceFrom != null)),
-};
-
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
   show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
@@ -211,7 +204,7 @@ export default function Home() {
             desc="Every common pest problem, covered — from a single room to a full commercial property."
           />
           <ServiceCategoryFilter value={category} onChange={setCategory} />
-          <ServiceCarousel key={category} services={featuredServices[category]} />
+          <ServiceCarousel key={category} services={servicesForCategory(category)} />
         </div>
       </section>
 

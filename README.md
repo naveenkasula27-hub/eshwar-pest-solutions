@@ -28,12 +28,11 @@ properly split, cached assets the real build produces.
 
 ## Editing content
 
-**Everything editable lives in one file: `src/data/site.js`.**
+**Business details and residential services live in `src/data/site.js`. The grouped commercial catalogue lives in `src/data/commercialServices.js`.**
 
 - `business` — name, owner, phone, WhatsApp number, email, stats (years,
   customers, team size), social links
-- `services` — the 10 services, each with description, bullet points and a
-  starting price
+- Residential and commercial services — each with a description, treatment scope and pricing or quote details
 - `sectors` — the commercial/residential sectors served
 - `pricingPlans` — the 4 pricing cards on `/pricing`
 - `headOffice` — the Jubilee Hills address and Maps link used on `/branches` and `/contact`
