@@ -56,7 +56,7 @@ export default function Home() {
               variants={fadeUp}
               className="inline-flex items-center gap-2 bg-paper/15 backdrop-blur-sm border border-brand-light/25 text-paper text-xs font-semibold px-4 py-2 rounded-full mb-6"
             >
-              <Star size={14} fill="currentColor" /> {business.rating} Rated · {business.experienceYears}+ Years in Hyderabad
+              <Star size={14} fill="currentColor" /> {business.rating} Rated · {business.experienceYears} Years in Hyderabad
             </motion.span>
 
             <motion.h1
@@ -110,14 +110,14 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-5 md:px-8 py-10 md:py-14">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 bg-paper rounded-3xl shadow-xl shadow-ink/5 p-8 md:p-10 -translate-y-14 md:-translate-y-20">
             {[
-              [business.experienceYears, "+", "Years of Service"],
+              [business.experienceYears, "", "Years of Service"],
               [business.customersServed, "", "Happy Customers"],
               [business.corporateClients, "", "Corporate Clients"],
               [business.teamSize, "", "Trained Technicians"],
             ].map(([val, suffix, label], i) => (
               <div key={i} className="text-center">
                 <p className="text-3xl md:text-4xl font-display font-bold text-brand">
-                  <AnimatedCounter value={val} suffix={suffix} />
+                  <AnimatedCounter value={val} suffix={suffix} compact={val === business.customersServed} />
                 </p>
                 <p className="text-xs md:text-sm text-ink/50 mt-1">{label}</p>
               </div>

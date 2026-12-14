@@ -4,8 +4,8 @@ import SectionHeading from "../components/SectionHeading";
 import AnimatedCounter from "../components/AnimatedCounter";
 import { business, whyChooseUs } from "../data/site";
 import Icon from "../components/IconMap";
-import inspectionKitchen from "../assets/photos/inspection-kitchen.jpg";
-import inspectionExterior from "../assets/photos/inspection-exterior.jpg";
+import founderPortrait from "../assets/photos/about/founder.webp";
+import founderOffice from "../assets/photos/about/founder-office.webp";
 
 export default function About() {
   return (
@@ -87,14 +87,14 @@ export default function About() {
         <div className="max-w-7xl mx-auto px-5 md:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             {[
-              [business.experienceYears, "+", "Years of Service"],
+              [business.experienceYears, "", "Years of Service"],
               [business.customersServed, "", "Customers Served"],
               [business.corporateClients, "", "Corporate Clients"],
               [business.teamSize, "", "Team Members"],
             ].map(([val, suffix, label], i) => (
               <div key={i}>
                 <p className="text-3xl md:text-4xl font-display font-bold text-brand">
-                  <AnimatedCounter value={val} suffix={suffix} />
+                  <AnimatedCounter value={val} suffix={suffix} compact={val === business.customersServed} />
                 </p>
                 <p className="text-sm text-ink/50 mt-1">{label}</p>
               </div>
@@ -103,42 +103,35 @@ export default function About() {
         </div>
       </section>
 
-      <section className="py-16 md:py-24">
-        <div className="max-w-7xl mx-auto px-5 md:px-8">
-          <SectionHeading
-            eyebrow="On the Job"
-            title="Our Technicians at Work"
-            desc="Real inspections, indoors and out — this is what a visit from our team looks like."
-          />
-          <div className="grid sm:grid-cols-2 gap-6 mt-14">
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.5 }}
-              className="rounded-2xl overflow-hidden shadow-sm aspect-[4/3]"
-            >
-              <img
-                src={inspectionKitchen}
-                alt="Technician inspecting kitchen cabinets for termite and pest activity"
-                loading="lazy"
-                className="w-full h-full object-cover"
-              />
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="rounded-2xl overflow-hidden shadow-sm aspect-[4/3]"
-            >
-              <img
-                src={inspectionExterior}
-                alt="Technician placing a rodent bait station along a home's exterior wall"
-                loading="lazy"
-                className="w-full h-full object-cover"
-              />
-            </motion.div>
+      <section aria-labelledby="founder-name" className="py-16 md:py-24">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 md:px-8 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
+          <div>
+            <p className="mb-3 text-xs font-bold uppercase tracking-widest text-brand-dark">{business.ownerTitle}</p>
+            <h2 id="founder-name" className="font-display text-3xl font-bold text-ink md:text-4xl">{business.owner}</h2>
+            <p className="mt-5 text-lg leading-relaxed text-ink/70">
+              Kasula Shravanth Kumar founded Pesticore and leads its pest control and deep cleaning services
+              for homes and businesses across Hyderabad and Telangana.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <img
+              src={founderPortrait}
+              alt="Portrait of Kasula Shravanth Kumar, founder and CEO of Pesticore"
+              width={900}
+              height={1200}
+              loading="lazy"
+              decoding="async"
+              className="block h-auto w-full rounded-3xl shadow-md"
+            />
+            <img
+              src={founderOffice}
+              alt="Kasula Shravanth Kumar at his desk in the Pesticore office"
+              width={900}
+              height={1200}
+              loading="lazy"
+              decoding="async"
+              className="block h-auto w-full rounded-3xl shadow-md"
+            />
           </div>
         </div>
       </section>

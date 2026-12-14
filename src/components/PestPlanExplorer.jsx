@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Check, ChevronLeft, ChevronRight, Building2, House, MessageCircle } from "lucide-react";
 import { Link } from "react-router-dom";
-import lizardPhoto from "../assets/photos/residential/lizard-control.webp";
 import { serviceImage } from "../data/serviceImages";
 import { business, waLink } from "../data/site";
 
@@ -23,7 +22,7 @@ const services = {
     ],
   },
   lizard: {
-    label: "Lizard", photo: { src: lizardPhoto, alt: "House gecko on a wall beside a window", width: 640, height: 480 },
+    label: "Lizard", photo: serviceImage({ slug: "lizard-control" }),
     plans: [
       { name: "Silver Care", prices: [1500, 2000, 2500, 3000, 3500], features: ["Targeted spray and gel treatment", "Window and door focus", "Kitchen and balcony coverage", "3-month service warranty"] },
       { name: "Gold Shield", popular: true, prices: [3000, 4000, 5000, 6000, 7000], features: ["Everything in Silver Care", "Whole-home and parking-area treatment", "Eco-conscious repellents", "6-month service warranty", "Follow-up inspection"] },
@@ -70,7 +69,7 @@ export default function PestPlanExplorer({ compact = false }) {
         <div className="plan-tabs" role="tablist" aria-label="Pricing by pest type">
           {Object.entries(services).map(([key, service]) => <button key={key} role="tab" aria-selected={active === key} onClick={() => setActive(key)}>{service.label}</button>)}
         </div>
-        <div className={active === "lizard" ? "plan-visual plan-visual-lizard" : "plan-visual"}>
+        <div className="plan-visual">
           <img
             src={item.photo.src}
             srcSet={item.photo.srcSet}

@@ -14,7 +14,7 @@ const navLinks = [
   { to: "/contact", label: "Contact" },
 ];
 
-const residentialServices = servicesForCategory("residential").slice(0, 9);
+const residentialServices = servicesForCategory("residential");
 
 function ServiceLink({ children, to, onClick }) {
   return <Link to={to} onClick={onClick} className="flex items-center gap-2 rounded-lg px-2 py-2 text-sm text-ink/70 hover:bg-brand/10 hover:text-brand transition-colors"><ArrowRight size={14} className="shrink-0" />{children}</Link>;

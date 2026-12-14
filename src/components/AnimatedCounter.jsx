@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { useInView } from "framer-motion";
 
-export default function AnimatedCounter({ value, suffix = "", duration = 1.4 }) {
+const compactNumber = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
+
+export default function AnimatedCounter({ value, suffix = "", duration = 1.4, compact = false }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
   const [display, setDisplay] = useState(0);
@@ -25,7 +27,9 @@ export default function AnimatedCounter({ value, suffix = "", duration = 1.4 }) 
     requestAnimationFrame(step);
   }, [inView, numeric, duration]);
 
-  const formatted = hasComma ? display.toLocaleString("en-IN") : display;
+  const formatted = compact
+    ? compactNumber.format(display)
+    : hasComma ? display.toLocaleString("en-IN") : display;
 
   return (
     <span ref={ref}>

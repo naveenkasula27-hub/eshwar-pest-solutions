@@ -79,6 +79,8 @@ export default function HeroServiceCarousel({ services }) {
                 <img
                   className="hero-service-photo"
                   src={image.src}
+                  srcSet={image.srcSet}
+                  sizes={image.srcSet ? "(min-width: 1024px) 40vw, (min-width: 768px) 44vw, 90vw" : undefined}
                   alt={image.alt}
                   width={image.width}
                   height={image.height}

@@ -30,8 +30,7 @@ const residentialDescriptions = {
   "ant-control": "Trail of ants crossing a kitchen countertop",
   "mosquito-control": "Mosquitoes around standing water in a shallow dish",
   "wood-borer-control": "Wood-borer exit holes and fine dust on a wooden cabinet",
-  "anti-termite-piping": "Termite damage and mud tubes on an unfinished wooden door frame",
-  "general-pest-control": "Ants and a cockroach near a floor drain and door frame",
+
 };
 
 const showcaseDescriptions = {
@@ -42,11 +41,16 @@ const showcaseDescriptions = {
   "ant-control": "Pesticore technician applying treatment beside a sliding door",
   "mosquito-control": "Pesticore technician treating a planted terrace for mosquitoes",
   "wood-borer-control": "Pesticore technician inspecting and treating a wooden cabinet",
-  "anti-termite-piping": "Pesticore technician installing blue anti-termite pipes on a construction site",
-  "general-pest-control": "Pesticore technician reviewing a maintenance checklist with homeowners",
+
 };
 
-export const serviceShowcaseImages = Object.fromEntries(
+const residentialServicePhotos = {
+  "anti-termite-piping": "Pesticore technician connecting blue anti-termite pipes in a building under construction",
+  "general-pest-control": "Two Pesticore technicians inspecting and treating a home kitchen",
+  "lizard-control": "Pesticore technician treating a wall near two lizards and a window",
+};
+
+const originalShowcaseImages = Object.fromEntries(
   Object.entries(showcaseDescriptions).map(([slug, alt]) => [slug, {
     src: photos["../assets/photos/showcase/" + slug + ".webp"],
     alt,
@@ -56,31 +60,40 @@ export const serviceShowcaseImages = Object.fromEntries(
   }]),
 );
 
+export const serviceShowcaseImages = {
+  ...originalShowcaseImages,
+  ...Object.fromEntries(Object.keys(residentialServicePhotos).map((slug) => [slug, serviceImage({ slug })])),
+};
+
 export function serviceImage(service, context = "card") {
   const category = service.commercialGroup ? "commercial" : "residential";
   const prefix = "../assets/photos/" + category + "/" + service.slug;
   const mobile = responsivePhotos[prefix + "-800.webp"];
   const card = responsivePhotos[prefix + "-1200.webp"];
-  const banner = responsivePhotos[prefix + "-1920.webp"];
+  const large = responsivePhotos[prefix + "-1920.webp"];
+  const banner = large ?? responsivePhotos[prefix + "-1600.webp"];
+  const bannerWidth = large ? 1920 : 1600;
 
   if (mobile && card && banner) {
     const detail = context === "detail";
     const candidates = mobile + " 800w, " + card + " 1200w";
-    const descriptions = service.commercialGroup ? commercialDescriptions : residentialDescriptions;
+    const alt = service.commercialGroup
+      ? commercialDescriptions[service.slug]
+      : residentialServicePhotos[service.slug] ?? residentialDescriptions[service.slug];
     return {
       src: detail ? banner : card,
-      srcSet: detail ? candidates + ", " + banner + " 1920w" : candidates,
+      srcSet: detail ? candidates + ", " + banner + " " + bannerWidth + "w" : candidates,
       sizes: detail
         ? "(min-width: 64rem) 40rem, (min-width: 48rem) 60vw, calc(100vw - 2.5rem)"
         : "(min-width: 80rem) 24rem, (min-width: 1001px) 32vw, (min-width: 761px) 48vw, 85vw",
-      width: detail ? 1920 : 1200,
-      height: detail ? 1080 : 675,
-      alt: descriptions[service.slug],
+      width: detail ? bannerWidth : 1200,
+      height: detail ? bannerWidth * 9 / 16 : 675,
+      alt,
       showcase: true,
     };
   }
 
-  return serviceShowcaseImages[service.slug] ?? {
+  return originalShowcaseImages[service.slug] ?? {
     src: service.commercialGroup === "food-hospitality" ? kitchen : exterior,
     alt: "",
   };

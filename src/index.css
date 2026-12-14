@@ -188,13 +188,12 @@ h1,h2,h3,h4 { overflow-wrap: anywhere; }
 .plan-tabs button[aria-selected="true"] { background:#e3caa5; color:#112d4e; border-color:#e3caa5; }
 .plan-visual { display:grid; grid-template-columns:150px 1fr; gap:1rem; align-items:center; max-width:720px; padding:.75rem; margin:0 auto 2rem; background:rgb(249 247 247 / .1); border:1px solid rgb(219 226 239 / .2); border-radius:1.25rem; }
 .plan-visual img { width:150px; height:auto; aspect-ratio:16 / 9; border-radius:.85rem; object-fit:contain; }
-.plan-visual-lizard img { aspect-ratio:4 / 3; }
 .plan-visual span { display:block; color:#e3caa5; font-size:.78rem; text-transform:uppercase; letter-spacing:.1em; font-weight:700; margin-bottom:.35rem; }
 .plan-visual strong { font-size:1.02rem; }
 .plan-track { display:flex; gap:1rem; overflow-x:auto; padding:1rem calc((100% - min(100%, 75rem))/2) 2rem; scroll-snap-type:x mandatory; scrollbar-width:thin; scrollbar-color:#ad8b73 #112d4e; }
 .plan-card { position:relative; flex:0 0 min(340px,86vw); min-height:510px; display:flex; flex-direction:column; padding:2rem; border-radius:1.5rem; scroll-snap-align:center; background:#f9f7f7; color:#112d4e; border:1px solid rgb(219 226 239 / .8); box-shadow:0 18px 45px rgb(17 45 78 / .2); content-visibility:auto; contain-intrinsic-size:510px; }
 .plan-card-featured { background:linear-gradient(160deg,#f9f7f7,#dbe2ef); border-color:#e3caa5; transform:translateY(-.5rem); box-shadow:0 25px 56px rgb(17 45 78 / .35); }
-.plan-pill { position:absolute; top:-.75rem; left:50%; transform:translateX(-50%); white-space:nowrap; color:#112d4e; background:#e3caa5; border-radius:999px; padding:.32rem .85rem; font-size:.75rem; font-weight:800; }
+.plan-pill { align-self:flex-start; margin-bottom:.65rem; color:#112d4e; background:#e3caa5; border-radius:999px; padding:.35rem .85rem; font-size:.8rem; line-height:1.25; font-weight:800; }
 .plan-card h3 { font-size:1.4rem; margin:0 0 1.3rem; }
 .plan-prices { margin-bottom:1.6rem; }
 .plan-prices div { display:flex; justify-content:space-between; gap:1rem; padding:.65rem 0; border-bottom:1px dashed rgb(17 45 78 / .14); font-size:.94rem; }
