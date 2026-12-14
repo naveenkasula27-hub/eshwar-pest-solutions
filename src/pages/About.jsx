@@ -5,7 +5,6 @@ import AnimatedCounter from "../components/AnimatedCounter";
 import { business, whyChooseUs } from "../data/site";
 import Icon from "../components/IconMap";
 import founderPortrait from "../assets/photos/about/founder.webp";
-import founderOffice from "../assets/photos/about/founder-office.webp";
 
 export default function About() {
   return (
@@ -25,7 +24,7 @@ export default function About() {
             transition={{ delay: 0.1 }}
             className="text-4xl md:text-5xl font-display font-bold text-paper mb-5"
           >
-            Pest Management, Built Around Trust
+            Pest Control & Deep Cleaning
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 18 }}
@@ -33,9 +32,9 @@ export default function About() {
             transition={{ delay: 0.2 }}
             className="text-paper/85 text-lg leading-relaxed"
           >
-            {business.name} provides thoughtful, documented pest management for homes and
-            workplaces across Hyderabad and Telangana. Every visit starts with a clear assessment,
-            a practical recommendation and a plan you can understand.
+            {business.name} provides pest control and deep cleaning for homes and workplaces across
+            Hyderabad and Telangana. We assess the property, explain the recommended work,
+            and agree on the scope before service begins.
           </motion.p>
         </div>
       </section>
@@ -69,7 +68,7 @@ export default function About() {
             <h3 className="font-display font-bold text-ink mb-5">Our Mission</h3>
             <ul className="space-y-4">
               {[
-                "Deliver pest control that works the first time, not the third.",
+                "Assess the property and recommend a treatment plan for the problem.",
                 "Use the lowest-toxicity product that still gets the job done.",
                 "Be upfront about pricing before any treatment starts.",
                 "Train every technician in-house — no outsourced labour.",
@@ -104,16 +103,8 @@ export default function About() {
       </section>
 
       <section aria-labelledby="founder-name" className="py-16 md:py-24">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 md:px-8 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
-          <div>
-            <p className="mb-3 text-xs font-bold uppercase tracking-widest text-brand-dark">{business.ownerTitle}</p>
-            <h2 id="founder-name" className="font-display text-3xl font-bold text-ink md:text-4xl">{business.owner}</h2>
-            <p className="mt-5 text-lg leading-relaxed text-ink/70">
-              Kasula Shravanth Kumar founded Pesticore and leads its pest control and deep cleaning services
-              for homes and businesses across Hyderabad and Telangana.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <div className="mx-auto max-w-6xl px-5 md:px-8">
+          <div className="grid items-center gap-8 rounded-3xl border border-ink/10 bg-paper p-5 shadow-sm sm:p-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-12">
             <img
               src={founderPortrait}
               alt="Portrait of Kasula Shravanth Kumar, founder and CEO of Pesticore"
@@ -121,17 +112,22 @@ export default function About() {
               height={1200}
               loading="lazy"
               decoding="async"
-              className="block h-auto w-full rounded-3xl shadow-md"
+              className="mx-auto block h-auto w-full max-w-80 rounded-2xl"
             />
-            <img
-              src={founderOffice}
-              alt="Kasula Shravanth Kumar at his desk in the Pesticore office"
-              width={900}
-              height={1200}
-              loading="lazy"
-              decoding="async"
-              className="block h-auto w-full rounded-3xl shadow-md"
-            />
+            <div>
+              <p className="mb-3 text-xs font-bold uppercase tracking-widest text-brand-dark">{business.ownerTitle}</p>
+              <h2 id="founder-name" className="font-display text-2xl font-bold leading-tight text-ink sm:text-3xl lg:text-4xl">
+                {business.owner}
+              </h2>
+              <p className="mt-5 max-w-prose text-lg leading-relaxed text-ink/75">
+                Kasula Shravanth Kumar founded Pesticore and leads its pest control and deep cleaning
+                services for homes and businesses across Hyderabad and Telangana.
+              </p>
+              <p className="mt-4 max-w-prose leading-relaxed text-ink/70">
+                The team starts with a property assessment, explains the work in plain language, and documents
+                what was done so customers know what to expect after each visit.
+              </p>
+            </div>
           </div>
         </div>
       </section>

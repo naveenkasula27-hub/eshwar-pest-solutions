@@ -9,7 +9,7 @@ import { serviceCategories, servicesForCategory } from "../data/site";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
-  Leaf, Award, ArrowRight, Star, CheckCircle2, Phone,
+  ArrowRight, Star, CheckCircle2, Phone,
 } from "lucide-react";
 import SectionHeading from "../components/SectionHeading";
 import AnimatedCounter from "../components/AnimatedCounter";
@@ -20,7 +20,7 @@ import {
   business, sectors, whyChooseUs, process, faqs, testimonials,
   waLink, defaultWaMessage,
 } from "../data/site";
-import inspectionKitchen from "../assets/photos/inspection-kitchen.jpg";
+import founderOffice from "../assets/photos/about/founder-office.webp";
 
 const showcaseServices = servicesForCategory("residential").filter(({ slug }) => Object.hasOwn(serviceShowcaseImages, slug));
 
@@ -139,14 +139,12 @@ export default function Home() {
               About Us
             </span>
             <h2 className="text-3xl md:text-4xl font-display font-bold text-ink mb-4">
-              Hyderabad's Trusted Name in Pest Management
+              Pest Control & Deep Cleaning in Hyderabad
             </h2>
             <p className="text-ink/60 leading-relaxed mb-4">
-              {business.name} is built around one goal — deliver pest
-              control that actually works, using products that are safe for families, pets and
-              employees. Over {business.experienceYears} years, that focus has grown the team
-              into a {business.teamSize} technician operation serving homes, offices, factories
-              and institutions across Hyderabad and Telangana.
+              {business.name} serves homes, offices, factories and institutions across Hyderabad and Telangana.
+              With {business.experienceYears} years of service and {business.teamSize} trained technicians,
+              we assess each property and recommend a treatment or cleaning plan that fits.
             </p>
             <ul className="space-y-3 mb-6">
               {[
@@ -171,23 +169,23 @@ export default function Home() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.6 }}
-            className="relative"
+            className="mx-auto w-full max-w-sm"
           >
-            <div className="aspect-square rounded-[2.5rem] relative overflow-hidden shadow-2xl">
+            <figure className="overflow-hidden rounded-3xl border border-ink/10 bg-paper shadow-lg">
               <img
-                src={inspectionKitchen}
-                alt="Pesticore technician inspecting kitchen cabinets for pest activity"
+                src={founderOffice}
+                alt="Kasula Shravanth Kumar seated at his desk in the Pesticore office"
+                width={900}
+                height={1200}
                 loading="lazy"
-                className="absolute inset-0 w-full h-full object-cover"
+                decoding="async"
+                className="block h-auto w-full"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/60 via-transparent to-transparent" />
-              <div className="absolute top-8 right-8 w-16 h-16 rounded-2xl bg-accent/90 backdrop-blur flex items-center justify-center animate-float-slower shadow-lg">
-                <Leaf className="text-paper" size={28} />
-              </div>
-              <div className="absolute bottom-10 left-8 w-14 h-14 rounded-xl bg-paper/90 flex items-center justify-center animate-float-slow shadow-lg">
-                <Award className="text-brand" size={24} />
-              </div>
-            </div>
+              <figcaption className="px-5 py-4">
+                <p className="font-semibold text-ink">{business.owner}</p>
+                <p className="text-sm text-ink/70">{business.ownerTitle}</p>
+              </figcaption>
+            </figure>
           </motion.div>
         </div>
       </section>
