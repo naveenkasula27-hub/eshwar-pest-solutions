@@ -8,6 +8,7 @@ import { commercialServiceGroups } from "../data/commercialServices";
 import { servicesForCategory } from "../data/site";
 import homeInspection from "../assets/photos/inspection-kitchen.jpg";
 import commercialInspection from "../assets/photos/inspection-exterior.jpg";
+import usePageMeta from "../hooks/usePageMeta";
 
 const categoryDetails = {
   residential: {
@@ -38,6 +39,11 @@ export default function Services() {
   }, [location.hash]);
   const detail = categoryDetails[category];
   const Icon = detail.icon;
+  usePageMeta({
+    title: "Pest Control Services",
+    description: "Browse Pesticore's residential and commercial pest control services — termite, cockroach, rodent, bed bug, mosquito control and more across Hyderabad and Telangana.",
+    path: "/services",
+  });
   const catalogueGroups = category === "commercial"
     ? [
       {

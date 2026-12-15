@@ -4,12 +4,20 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Check, ChevronLeft, ChevronRight, Phone, MessageCircle, CheckCircle2 } from "lucide-react";
 import { deepCleaningCategories } from "../data/deepCleaning";
 import { services, hyderabadAreas, telanganaDistricts, business } from "../data/site";
+import usePageMeta from "../hooks/usePageMeta";
 
 const steps = ["Service", "Location", "Schedule", "Your Details"];
+const phonePattern = "[6-9][0-9]{9}";
 
 export default function Booking() {
   const location = useLocation();
   const preselected = location.state?.service || "";
+
+  usePageMeta({
+    title: "Book a Free Inspection",
+    description: "Schedule a free pest control or deep cleaning inspection with Pesticore in under two minutes. No payment required to book.",
+    path: "/booking",
+  });
 
   const [step, setStep] = useState(0);
   const [form, setForm] = useState({
@@ -251,8 +259,12 @@ export default function Booking() {
                         <input
                           required
                           type="tel"
+                          inputMode="numeric"
                           value={form.phone}
-                          onChange={(e) => update("phone", e.target.value)}
+                          onChange={(e) => update("phone", e.target.value.replace(/\D/g, "").slice(0, 10))}
+                          pattern={phonePattern}
+                          title="Enter a valid 10-digit Indian mobile number"
+                          maxLength={10}
                           placeholder="10-digit mobile number"
                           className="w-full border border-ink/15 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand"
                         />

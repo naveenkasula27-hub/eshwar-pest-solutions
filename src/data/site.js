@@ -196,7 +196,7 @@ const residentialServices = [
   },
   {
     slug: "residential-fogging",
-    name: "Residential Fogging",
+    name: "Fogging",
     icon: "Wind",
     short: "Targeted outdoor fogging for homes, gardens, balconies and community spaces.",
     description: "A targeted fogging visit helps reduce flying-pest activity around residential outdoor areas. We assess the space first and share the right preparation and re-entry guidance.",
@@ -206,7 +206,7 @@ const residentialServices = [
   },
   {
     slug: "residential-sanitization",
-    name: "Residential Sanitization",
+    name: "Sanitization",
     icon: "ShieldCheck",
     short: "Surface sanitization for homes, common areas and move-in or move-out cleaning needs.",
     description: "A planned sanitization service for high-touch surfaces and shared areas in homes and residential communities, with the scope agreed before the visit.",

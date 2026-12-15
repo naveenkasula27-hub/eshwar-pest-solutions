@@ -15,6 +15,9 @@ const Sectors = lazy(() => import("./pages/Sectors"));
 const Branches = lazy(() => import("./pages/Branches"));
 const Booking = lazy(() => import("./pages/Booking"));
 const Contact = lazy(() => import("./pages/Contact"));
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const Terms = lazy(() => import("./pages/Terms"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -47,6 +50,9 @@ export default function App() {
               <Route path="/branches" element={<Branches />} />
               <Route path="/booking" element={<Booking />} />
               <Route path="/contact" element={<Contact />} />
+              <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+              <Route path="/terms-conditions" element={<Terms />} />
+              <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
         </main>

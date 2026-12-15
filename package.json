@@ -1,5 +1,5 @@
 {
-  "name": "eshwar-pest-solutions",
+  "name": "pesticore",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -22,8 +22,11 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.2",
     "oxlint": "^1.90.0",
+    "sharp": "^0.35.6",
+    "svgo": "^4.1.0",
     "tailwindcss": "^4.3.4",
     "vite": "^8.3.6",
+    "vite-plugin-image-optimizer": "^2.0.3",
     "vite-plugin-singlefile": "^2.3.4"
   }
 }

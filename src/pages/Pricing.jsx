@@ -1,7 +1,13 @@
 import { motion } from "framer-motion";
 import PestPlanExplorer from "../components/PestPlanExplorer";
+import usePageMeta from "../hooks/usePageMeta";
 
 export default function Pricing() {
+  usePageMeta({
+    title: "Pricing",
+    description: "Compare Pesticore's pest control plans and pricing for your property size and pest issue. Final scope and price confirmed after a free inspection.",
+    path: "/pricing",
+  });
   return (
     <div>
       <section className="bg-gradient-to-br from-brand-dark via-brand to-brand-light py-20 md:py-28">

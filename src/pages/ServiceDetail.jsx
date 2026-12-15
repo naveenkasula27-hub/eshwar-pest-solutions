@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { CheckCircle2, Phone, ArrowRight } from "lucide-react";
 import Icon from "../components/IconMap";
 import { services, servicesForCategory, business, waLink } from "../data/site";
+import usePageMeta from "../hooks/usePageMeta";
 
 const retiredCommercialServices = new Set([
   "fly-control",
@@ -20,6 +21,12 @@ const retiredCommercialServices = new Set([
 export default function ServiceDetail() {
   const { slug } = useParams();
   const service = services.find((s) => s.slug === slug);
+
+  usePageMeta({
+    title: service?.name,
+    description: service?.short || "Pest control and deep cleaning services from Pesticore in Hyderabad and Telangana.",
+    path: `/services/${slug}`,
+  });
 
   if (!service) return <Navigate to={retiredCommercialServices.has(slug) ? "/services#commercial" : "/services"} replace />;
 

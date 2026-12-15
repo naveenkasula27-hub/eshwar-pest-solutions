@@ -2,8 +2,16 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Phone, Mail, MapPin, Clock, MessageCircle, CheckCircle2 } from "lucide-react";
 import { business, headOffice, waLink } from "../data/site";
+import usePageMeta from "../hooks/usePageMeta";
+
+const phonePattern = "[6-9][0-9]{9}";
 
 export default function Contact() {
+  usePageMeta({
+    title: "Contact Us",
+    description: `Call, WhatsApp or message ${business.name} to ask about pest control or deep cleaning services in Hyderabad and Telangana. We reply within the hour during business hours.`,
+    path: "/contact",
+  });
   const [form, setForm] = useState({ name: "", phone: "", email: "", message: "" });
   const [sent, setSent] = useState(false);
 
@@ -104,8 +112,13 @@ export default function Contact() {
                       <input
                         required
                         type="tel"
+                        inputMode="numeric"
                         value={form.phone}
-                        onChange={(e) => update("phone", e.target.value)}
+                        onChange={(e) => update("phone", e.target.value.replace(/\D/g, "").slice(0, 10))}
+                        pattern={phonePattern}
+                        title="Enter a valid 10-digit Indian mobile number"
+                        maxLength={10}
+                        placeholder="10-digit mobile number"
                         className="w-full border border-ink/15 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand"
                       />
                     </div>

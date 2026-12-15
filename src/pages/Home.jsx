@@ -1,3 +1,6 @@
+import founderOffice from "../assets/photos/about/founder-office.webp";
+import founderPortrait from "../assets/photos/about/founder.webp";
+import usePageMeta from "../hooks/usePageMeta";
 import ServiceCarousel from "../components/ServiceCarousel";
 import HeroServiceCarousel from "../components/HeroServiceCarousel";
 import { serviceShowcaseImages } from "../data/serviceImages";
@@ -39,6 +42,11 @@ export default function Home() {
   const [category, setCategory] = useState("residential");
   const [cleaningCategoryId, setCleaningCategoryId] = useState("residential");
   const cleaningCategory = deepCleaningCategories.find(({ id }) => id === cleaningCategoryId);
+  usePageMeta({
+    title: null,
+    description: "Pesticore provides termite, cockroach, rodent, bed bug and mosquito control plus deep cleaning across Hyderabad and Telangana. Free inspection, clear pricing, warranty-backed treatment.",
+    path: "/",
+  });
   return (
     <div>
       {/* ---------------- HERO ---------------- */}
@@ -169,12 +177,33 @@ export default function Home() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.6 }}
-            className="mx-auto flex min-h-72 w-full max-w-sm items-center rounded-3xl border border-brand/15 bg-gradient-to-br from-brand-pale to-paper p-8 shadow-lg"
+            className="relative mx-auto w-full max-w-sm"
           >
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[.18em] text-brand">Pesticore service promise</p>
-              <p className="mt-4 font-display text-2xl font-bold leading-tight text-ink">Clear advice, careful treatment and practical follow-up.</p>
-              <p className="mt-4 leading-relaxed text-ink/70">Every visit is planned around your property, so you know what is being treated and what happens next.</p>
+            <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-brand/15 shadow-xl">
+              <img
+                src={founderOffice}
+                alt="Pesticore service team member at the office, reviewing a treatment plan"
+                className="h-full w-full object-cover"
+                width={900}
+                height={1200}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div className="absolute -bottom-8 right-2 w-32 overflow-hidden rounded-2xl border-4 border-paper shadow-xl sm:-right-6 sm:w-44 md:-right-10">
+              <img
+                src={founderPortrait}
+                alt="Pesticore service team member portrait"
+                className="aspect-[4/5] w-full object-cover"
+                width={400}
+                height={500}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div className="absolute -top-6 -left-6 hidden rounded-2xl border border-brand/15 bg-paper px-5 py-4 shadow-lg sm:block">
+              <p className="text-xs font-bold uppercase tracking-[.18em] text-brand">Service promise</p>
+              <p className="mt-1 max-w-[12rem] text-sm leading-snug text-ink/70">Clear advice, careful treatment, practical follow-up.</p>
             </div>
           </motion.div>
         </div>

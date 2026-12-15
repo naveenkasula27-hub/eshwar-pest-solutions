@@ -1,10 +1,11 @@
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vite'
+import { ViteImageOptimizer } from 'vite-plugin-image-optimizer'
 import { services } from './src/data/site.js'
 
 const siteOrigin = 'https://www.pesticore.com'
-const publicPaths = ['/', '/about', '/services', '/deep-cleaning', '/pricing', '/sectors', '/branches', '/booking', '/contact']
+const publicPaths = ['/', '/about', '/services', '/deep-cleaning', '/pricing', '/sectors', '/branches', '/booking', '/contact', '/privacy-policy', '/terms-conditions']
 
 const sitemap = {
   name: 'pesticore-sitemap',
@@ -31,5 +32,18 @@ const sitemap = {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), sitemap],
+  plugins: [
+    react(),
+    tailwindcss(),
+    sitemap,
+    ViteImageOptimizer({
+      jpg: { quality: 78 },
+      jpeg: { quality: 78 },
+      png: { quality: 78 },
+      webp: { quality: 78 },
+      svg: {
+        multipass: true,
+      },
+    }),
+  ],
 })

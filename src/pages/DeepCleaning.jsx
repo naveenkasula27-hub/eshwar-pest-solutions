@@ -2,9 +2,15 @@ import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import DeepCleaningCategory from "../components/DeepCleaningCategory";
 import { deepCleaningCategories } from "../data/deepCleaning";
+import usePageMeta from "../hooks/usePageMeta";
 
 export default function DeepCleaning() {
   const { hash } = useLocation();
+  usePageMeta({
+    title: "Deep Cleaning Services",
+    description: "Professional deep cleaning for homes and businesses across Hyderabad — kitchens, bathrooms, sofas, carpets, water tanks, post-construction and commercial facilities.",
+    path: "/deep-cleaning",
+  });
 
   useEffect(() => {
     if (!hash) return;

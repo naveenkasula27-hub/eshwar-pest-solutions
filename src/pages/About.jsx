@@ -4,8 +4,14 @@ import SectionHeading from "../components/SectionHeading";
 import AnimatedCounter from "../components/AnimatedCounter";
 import { business, whyChooseUs } from "../data/site";
 import Icon from "../components/IconMap";
+import usePageMeta from "../hooks/usePageMeta";
 
 export default function About() {
+  usePageMeta({
+    title: "About Us",
+    description: `Learn about ${business.name}'s pest control and deep cleaning team serving Hyderabad and Telangana — our standards, process and service promise.`,
+    path: "/about",
+  });
   return (
     <div>
       <section className="bg-gradient-to-br from-brand-dark via-brand to-brand-light py-20 md:py-28">

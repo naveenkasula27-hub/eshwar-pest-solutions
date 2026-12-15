@@ -5,8 +5,14 @@ import SectionHeading from "../components/SectionHeading";
 import TiltCard from "../components/TiltCard";
 import Icon from "../components/IconMap";
 import { sectors, business } from "../data/site";
+import usePageMeta from "../hooks/usePageMeta";
 
 export default function Sectors() {
+  usePageMeta({
+    title: "Sectors We Serve",
+    description: `${business.name} serves residential and commercial sectors across Hyderabad and Telangana — offices, restaurants, hotels, warehouses, healthcare, schools and factories.`,
+    path: "/sectors",
+  });
   return (
     <div>
       <section className="bg-gradient-to-br from-brand-dark via-brand to-brand-light py-16 md:py-24">

@@ -2,8 +2,14 @@ import { motion } from "framer-motion";
 import { MapPin, Phone } from "lucide-react";
 import SectionHeading from "../components/SectionHeading";
 import { business, headOffice, hyderabadAreas, telanganaDistricts } from "../data/site";
+import usePageMeta from "../hooks/usePageMeta";
 
 export default function Branches() {
+  usePageMeta({
+    title: "Office & Areas We Cover",
+    description: `${business.name}'s office is in Jubilee Hills, Hyderabad. We serve every area of Hyderabad and all 33 districts of Telangana.`,
+    path: "/branches",
+  });
   return (
     <div>
       <section className="bg-gradient-to-br from-brand-dark via-brand to-brand-light py-16 md:py-24">

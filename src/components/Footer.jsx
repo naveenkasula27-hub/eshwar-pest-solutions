@@ -137,6 +137,10 @@ export default function Footer() {
 
         <div className="pt-6 flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-paper/40">
           <p>© {year} {business.name}. All rights reserved.</p>
+          <div className="flex items-center gap-4">
+            <Link to="/privacy-policy" className="hover:text-brand-light transition-colors">Privacy Policy</Link>
+            <Link to="/terms-conditions" className="hover:text-brand-light transition-colors">Terms &amp; Conditions</Link>
+          </div>
           <p>Residential and commercial pest management</p>
         </div>
       </div>
