@@ -16,11 +16,11 @@ import AnimatedCounter from "../components/AnimatedCounter";
 import Faq from "../components/Faq";
 import PestPlanExplorer from "../components/PestPlanExplorer";
 import Icon from "../components/IconMap";
+import { WhatsAppIcon } from "../components/BrandIcons";
 import {
   business, sectors, whyChooseUs, process, faqs, testimonials,
   waLink, defaultWaMessage,
 } from "../data/site";
-import founderOffice from "../assets/photos/about/founder-office.webp";
 
 const showcaseServices = servicesForCategory("residential").filter(({ slug }) => Object.hasOwn(serviceShowcaseImages, slug));
 
@@ -85,7 +85,7 @@ export default function Home() {
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 bg-paper text-brand-dark font-semibold px-7 py-4 rounded-full shadow-xl transition-all hover:scale-105"
               >
-                Chat on WhatsApp
+                <WhatsAppIcon size={19} /> Chat on WhatsApp
               </a>
             </motion.div>
 
@@ -169,23 +169,13 @@ export default function Home() {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.6 }}
-            className="mx-auto w-full max-w-sm"
+            className="mx-auto flex min-h-72 w-full max-w-sm items-center rounded-3xl border border-brand/15 bg-gradient-to-br from-brand-pale to-paper p-8 shadow-lg"
           >
-            <figure className="overflow-hidden rounded-3xl border border-ink/10 bg-paper shadow-lg">
-              <img
-                src={founderOffice}
-                alt="Kasula Shravanth Kumar seated at his desk in the Pesticore office"
-                width={900}
-                height={1200}
-                loading="lazy"
-                decoding="async"
-                className="block h-auto w-full"
-              />
-              <figcaption className="px-5 py-4">
-                <p className="font-semibold text-ink">{business.owner}</p>
-                <p className="text-sm text-ink/70">{business.ownerTitle}</p>
-              </figcaption>
-            </figure>
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[.18em] text-brand">Pesticore service promise</p>
+              <p className="mt-4 font-display text-2xl font-bold leading-tight text-ink">Clear advice, careful treatment and practical follow-up.</p>
+              <p className="mt-4 leading-relaxed text-ink/70">Every visit is planned around your property, so you know what is being treated and what happens next.</p>
+            </div>
           </motion.div>
         </div>
       </section>

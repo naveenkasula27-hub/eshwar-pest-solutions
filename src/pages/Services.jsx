@@ -39,7 +39,14 @@ export default function Services() {
   const detail = categoryDetails[category];
   const Icon = detail.icon;
   const catalogueGroups = category === "commercial"
-    ? commercialServiceGroups
+    ? [
+      {
+        id: "site-fogging-sanitization",
+        title: "Fogging & sanitization",
+        items: servicesForCategory("commercial").filter((service) => service.slug === "commercial-fogging" || service.slug === "commercial-sanitization"),
+      },
+      ...commercialServiceGroups,
+    ]
     : [{ id: "residential", items: servicesForCategory("residential") }];
 
   return (

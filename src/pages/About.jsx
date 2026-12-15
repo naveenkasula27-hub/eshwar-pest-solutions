@@ -4,7 +4,6 @@ import SectionHeading from "../components/SectionHeading";
 import AnimatedCounter from "../components/AnimatedCounter";
 import { business, whyChooseUs } from "../data/site";
 import Icon from "../components/IconMap";
-import founderPortrait from "../assets/photos/about/founder.webp";
 
 export default function About() {
   return (
@@ -102,26 +101,17 @@ export default function About() {
         </div>
       </section>
 
-      <section aria-labelledby="founder-name" className="py-16 md:py-24">
+      <section aria-labelledby="service-team" className="py-16 md:py-24">
         <div className="mx-auto max-w-6xl px-5 md:px-8">
-          <div className="grid items-center gap-8 rounded-3xl border border-ink/10 bg-paper p-5 shadow-sm sm:p-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-12">
-            <img
-              src={founderPortrait}
-              alt="Portrait of Kasula Shravanth Kumar, founder and CEO of Pesticore"
-              width={900}
-              height={1200}
-              loading="lazy"
-              decoding="async"
-              className="mx-auto block h-auto w-full max-w-80 rounded-2xl"
-            />
-            <div>
+          <div className="rounded-3xl border border-ink/10 bg-paper p-8 shadow-sm md:p-12">
+            <div className="max-w-3xl">
               <p className="mb-3 text-xs font-bold uppercase tracking-widest text-brand-dark">{business.ownerTitle}</p>
-              <h2 id="founder-name" className="font-display text-2xl font-bold leading-tight text-ink sm:text-3xl lg:text-4xl">
+              <h2 id="service-team" className="font-display text-2xl font-bold leading-tight text-ink sm:text-3xl lg:text-4xl">
                 {business.owner}
               </h2>
               <p className="mt-5 max-w-prose text-lg leading-relaxed text-ink/75">
-                Kasula Shravanth Kumar founded Pesticore and leads its pest control and deep cleaning
-                services for homes and businesses across Hyderabad and Telangana.
+                Pesticore delivers pest control and deep cleaning services for homes and businesses
+                across Hyderabad and Telangana.
               </p>
               <p className="mt-4 max-w-prose leading-relaxed text-ink/70">
                 The team starts with a property assessment, explains the work in plain language, and documents

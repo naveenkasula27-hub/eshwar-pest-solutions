@@ -1,4 +1,5 @@
-import { Phone, MessageCircle } from "lucide-react";
+import { PhoneCall } from "lucide-react";
+import { WhatsAppIcon } from "./BrandIcons";
 import { business, waLink, defaultWaMessage } from "../data/site";
 
 export default function FloatingButtons() {
@@ -12,7 +13,7 @@ export default function FloatingButtons() {
         title="Chat on WhatsApp"
         className="grid size-12 place-items-center rounded-full border border-white/25 bg-[#087548] text-white shadow-lg transition-colors hover:bg-[#065c38] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087548] sm:size-14"
       >
-        <MessageCircle size={24} aria-hidden="true" />
+        <WhatsAppIcon size={25} />
       </a>
       <a
         href={`tel:${business.phone}`}
@@ -20,7 +21,7 @@ export default function FloatingButtons() {
         title="Call Pesticore"
         className="grid size-12 place-items-center rounded-full border border-white/25 bg-brand-dark text-white shadow-lg transition-colors hover:bg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-dark sm:size-14"
       >
-        <Phone size={22} aria-hidden="true" />
+        <PhoneCall size={22} aria-hidden="true" />
       </a>
     </div>
   );

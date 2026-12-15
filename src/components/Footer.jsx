@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin } from "lucide-react";
 import BrandLockup from "./BrandLockup";
+import { FacebookIcon, InstagramIcon } from "./BrandIcons";
 import { business, headOffice, services, hyderabadAreas, telanganaDistricts } from "../data/site";
 
 const FacebookGlyph = (props) => (
@@ -42,23 +43,23 @@ export default function Footer() {
               Pest control for homes and businesses across Hyderabad and Telangana. Clear scope,
               eco-conscious treatments and warranty-backed protection.
             </p>
-            <div className="flex gap-3">
+            <div className="flex items-center gap-3">
               {[
-                [FacebookGlyph, business.social.facebook],
-                [InstagramGlyph, business.social.instagram],
-                [XGlyph, business.social.twitter],
-                [YoutubeGlyph, business.social.youtube],
-              ].filter(([, href]) => href).map(([Glyph, href], i) => (
+                [FacebookIcon, business.social.facebook, "Facebook"],
+                [InstagramIcon, business.social.instagram, "Instagram"],
+              ].filter(([, href]) => href).map(([Glyph, href, label]) => (
                 <a
-                  key={i}
+                  key={label}
                   href={href}
                   target="_blank"
                   rel="noreferrer"
+                  aria-label={`Follow Pesticore on ${label}`}
                   className="w-9 h-9 rounded-full bg-paper/10 flex items-center justify-center hover:bg-brand transition-colors"
                 >
-                  <Glyph width={16} height={16} />
+                  <Glyph size={17} />
                 </a>
               ))}
+              <span className="text-sm font-semibold text-paper/75">@pesticore</span>
             </div>
           </div>
 

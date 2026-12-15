@@ -1,5 +1,16 @@
 import kitchen from "../assets/photos/inspection-kitchen.jpg";
 import exterior from "../assets/photos/inspection-exterior.jpg";
+import residentialFogging from "../assets/photos/services/residential-fogging.jpg";
+import residentialSanitization from "../assets/photos/services/residential-sanitization.jpg";
+import commercialFogging from "../assets/photos/services/commercial-fogging.jpg";
+import commercialSanitization from "../assets/photos/services/commercial-sanitization.jpg";
+
+const suppliedServicePhotos = {
+  "residential-fogging": { src: residentialFogging, alt: "Pesticore technician providing fogging at a residence" },
+  "residential-sanitization": { src: residentialSanitization, alt: "Pesticore residential sanitization service" },
+  "commercial-fogging": { src: commercialFogging, alt: "Pesticore technician providing fogging at a commercial site" },
+  "commercial-sanitization": { src: commercialSanitization, alt: "Pesticore commercial sanitization service" },
+};
 
 const photos = import.meta.glob("../assets/photos/showcase/*.webp", { eager: true, query: "?url", import: "default" });
 const responsivePhotos = import.meta.glob(
@@ -66,6 +77,10 @@ export const serviceShowcaseImages = {
 };
 
 export function serviceImage(service, context = "card") {
+  const supplied = suppliedServicePhotos[service.slug];
+  if (supplied) {
+    return { ...supplied, width: 1600, height: 900, showcase: false };
+  }
   const category = service.commercialGroup ? "commercial" : "residential";
   const prefix = "../assets/photos/" + category + "/" + service.slug;
   const mobile = responsivePhotos[prefix + "-800.webp"];

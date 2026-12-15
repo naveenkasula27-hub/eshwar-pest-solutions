@@ -7,8 +7,8 @@ export const business = {
   name: "Pesticore",
   shortName: "Pesticore",
   tagline: "Pest-Free Homes & Businesses, Guaranteed",
-  owner: "Kasula Shravanth Kumar",
-  ownerTitle: "Founder & CEO",
+  owner: "Pesticore Service Team",
+  ownerTitle: "Service Team",
   phoneDisplay: "+91 85208 59993",
   phone: "+918520859993",
   phoneRaw: "918520859993",
@@ -22,8 +22,8 @@ export const business = {
   rating: "4.8",
   reviewCount: "60+",
   social: {
-    facebook: null,
-    instagram: null,
+    facebook: "https://www.facebook.com/pesticore/",
+    instagram: "https://www.instagram.com/pesticore/",
     twitter: null,
     youtube: null,
   },
@@ -194,6 +194,26 @@ const residentialServices = [
       "Advice on sealing gaps and reducing insect activity",
     ],
   },
+  {
+    slug: "residential-fogging",
+    name: "Residential Fogging",
+    icon: "Wind",
+    short: "Targeted outdoor fogging for homes, gardens, balconies and community spaces.",
+    description: "A targeted fogging visit helps reduce flying-pest activity around residential outdoor areas. We assess the space first and share the right preparation and re-entry guidance.",
+    points: ["Garden, balcony and outdoor-area coverage", "Targeted treatment for flying-pest activity", "Preparation and aftercare guidance"],
+    priceFrom: null,
+    priceUnit: "Quote after inspection",
+  },
+  {
+    slug: "residential-sanitization",
+    name: "Residential Sanitization",
+    icon: "ShieldCheck",
+    short: "Surface sanitization for homes, common areas and move-in or move-out cleaning needs.",
+    description: "A planned sanitization service for high-touch surfaces and shared areas in homes and residential communities, with the scope agreed before the visit.",
+    points: ["High-touch and common-area treatment", "Home and residential-community options", "Clear scope and aftercare guidance"],
+    priceFrom: null,
+    priceUnit: "Quote after inspection",
+  },
 ];
 
 export const serviceCategories = [
@@ -202,6 +222,30 @@ export const serviceCategories = [
 ];
 export const services = [
   ...residentialServices.map((service) => ({ ...service, categories: ["residential"] })),
+  {
+    slug: "commercial-fogging",
+    name: "Commercial Fogging",
+    icon: "Wind",
+    short: "Scheduled fogging for office campuses, outdoor business areas and managed facilities.",
+    description: "A site-specific fogging plan for commercial outdoor areas and shared premises, coordinated around business operations and site access.",
+    points: ["Site assessment and planned coverage", "Scheduling around workplace operations", "Preparation and re-entry guidance for facility teams"],
+    priceFrom: null,
+    priceUnit: "Quote after site inspection",
+    categories: ["commercial"],
+    commercialGroup: "corporate-workplaces",
+  },
+  {
+    slug: "commercial-sanitization",
+    name: "Commercial Sanitization",
+    icon: "ShieldCheck",
+    short: "Sanitization for offices, shared workspaces and business facilities.",
+    description: "A planned sanitization service for high-touch and shared areas, scoped with your facility team and timed to minimise disruption.",
+    points: ["Shared-workspace and high-touch coverage", "Service timing coordinated with facilities", "Clear treatment scope and aftercare guidance"],
+    priceFrom: null,
+    priceUnit: "Quote after site inspection",
+    categories: ["commercial"],
+    commercialGroup: "corporate-workplaces",
+  },
   ...commercialServiceGroups.flatMap(({ items }) => items),
 ];
 

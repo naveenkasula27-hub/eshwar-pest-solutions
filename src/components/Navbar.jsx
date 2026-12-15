@@ -15,6 +15,7 @@ const navLinks = [
 ];
 
 const residentialServices = servicesForCategory("residential");
+const commercialExtras = servicesForCategory("commercial").filter((service) => service.slug === "commercial-fogging" || service.slug === "commercial-sanitization");
 
 function ServiceLink({ children, to, onClick }) {
   return <Link to={to} onClick={onClick} className="flex items-center gap-2 rounded-lg px-2 py-2 text-sm text-ink/70 hover:bg-brand/10 hover:text-brand transition-colors"><ArrowRight size={14} className="shrink-0" />{children}</Link>;
@@ -22,6 +23,10 @@ function ServiceLink({ children, to, onClick }) {
 
 function CommercialMenu({ onNavigate }) {
   return <div className="grid md:grid-cols-2 gap-x-6 gap-y-5">
+    <div>
+      <p className="mb-1 px-2 text-[11px] font-bold uppercase tracking-widest text-slate">Fogging & sanitization</p>
+      {commercialExtras.map((service) => <ServiceLink key={service.slug} to={`/services/${service.slug}`} onClick={onNavigate}>{service.name}</ServiceLink>)}
+    </div>
     {commercialServiceGroups.map((group) => <div key={group.id}>
       <p className="mb-1 px-2 text-[11px] font-bold uppercase tracking-widest text-slate">{group.title}</p>
       {group.items.map((service) => (
